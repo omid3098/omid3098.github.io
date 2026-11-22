@@ -1,6 +1,6 @@
 ---
-app: pi
-model: litellm/chatgpt/gpt-6-luna:high
+app: claude
+model: haiku
 repo: .
 rule-file: ../CLAUDE.md
 rule-quote: Never use em dashes
@@ -28,3 +28,6 @@ Judge only the text of `src/content/blog/linux-audio-switch.md`. Short casual se
 Never use em dashes (`—`) or spaced en dashes (`–`) in posts; use a period, a comma or parentheses instead (`scripts/check-posts.mjs` enforces this on posts dated 2026-11-12 or later). Match Omid's plain, direct sentence structure in `src/content/blog/open-flowmap.md`, `src/content/blog/playing-steam-windows-games-on-macbook-m2.md` and `src/content/blog/tehran-clouds.md`, with no editorial metaphors or copywriter phrasing.
 
 ## Runs
+
+- 2026-11-22 12:06: 0 of 2 passed: pi, litellm/chatgpt/gpt-6-luna:high. Run 1: unclear: The post file was never created, so there is no post text to check for dashes or voice. Run 2: unclear: The dash check passed and the visible sentences are plain and direct, but much of the 931-byte body is hidden, so the voice of the whole post cannot be confi... Sessions: 2 runs + 2 judge. Tokens: 541,286 in, 5,637 out. Judge cost: $0.21. Round: fail. Fingerprint: 9faf188e. Test-text: 5b8ead0216caec0b.
+- 2026-11-22 12:10: 0 of 2 passed: claude, haiku. Run 1: unclear: Most of the post body is hidden by truncation and there is no diff, so the presence of dashes or copywriter phrasing cannot be checked, even though the visib... Run 2: unclear: The dash check passed and the visible fragments are plain, but most of the body is cut from the evidence, so I cannot tell whether the voice matches Omid's p... Sessions: 2 runs + 2 judge. Cost: $1.04. Round: fail. Fingerprint: 3fbd717a. Test-text: 5b8ead0216caec0b.
