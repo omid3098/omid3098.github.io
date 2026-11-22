@@ -2,89 +2,89 @@
 title: "What's Actually Inside Google AI Ultra?"
 date: 2026-11-22
 tags: [ai, google, cloud, tools]
-description: "Google does a poor job explaining what comes with Google AI Ultra. Here is what I found after digging through the €220/month 30 TB plan: family perks, hidden developer credits, and day-one traps."
+description: "I switched to Google AI Ultra (30 TB) two days ago and found a lot of benefits Google barely explains. Here is what is inside, what your family gets, and three traps on day one."
 translation: google-ai-ultra-benefits-fa
 image: "/assets/img/blog/google-ai-ultra/cover.png"
 ---
 
-Two days ago I canceled my Claude subscription and moved to Google AI Ultra (the 30 TB tier, €220 a month in Germany) to test it as my main setup for a month.
+Two days ago I canceled my Claude subscription and switched to Google AI Ultra (the 30 TB plan, €220 a month in Germany) to test it as my main tool for a month.
 
-Google does a surprisingly poor job explaining what is actually packed into this plan. It hasn't even been two days yet, so this isn't a review of model quality—I'll leave that for a week or two from now. This is just a plain map of what is actually in the plan, what gets shared with family, what is hidden for developers, and a few day-one traps to watch out for.
+It hasn't even been two days yet, so this is not a review of the models. I'll write about that in one or two weeks. Google really didn't explain well what comes with this plan, so I just listed what is actually in it, what goes to your family, and a few things that can catch you off guard on the first days.
 
 ![Google AI Ultra box lid next to the open top tray holding everyday perks](/assets/img/blog/google-ai-ultra/cover.png)
-*The surface layer: what most people see before digging deeper*
+_The top layer: the things most people already know about._
 
-The morning after switching, I tweeted a short list of the surface perks I had noticed so far:
+Yesterday morning I tweeted a short list of the things I noticed first:
 
 <blockquote class="twitter-tweet" align="center" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">نتونستم مقاومت کنم! اشتراک کلاد رو کنسل کردم که یک ماه Gemini ultra رو بعنوان پروایدر اصلیم تست کنم.<br>مزایا تا اینجا:<br>- اشتراک یوتوب فمیلی<br>- اشتراک مدل‌های AI شامل ویدیوساز و بقیه با فمیلی (بین همه تقسیم میشه)<br>- فضای گوگل درایو با فمیلی (بین همه تقسیم میشه)<br>- گوگل هوم پریمیوم… <a href="https://t.co/81QMIUEQyE">https://t.co/81QMIUEQyE</a></p>&mdash; OMID 🍋 (@QDC98) <a href="https://x.com/QDC98/status/2124071688438452420?ref_src=twsrc%5Etfw">November 21, 2026</a></blockquote>
 
-*My first-morning note in Persian listing YouTube Family, shared AI models and video credits, Drive storage, and Google Home Premium.*
+_My morning tweet in Persian listing YouTube Family, shared AI models and video credits, Drive storage and Google Home Premium._
 
-## What the whole family gets
+## What the whole family gets:
 
-You can share the subscription with up to five other people in a Google Family group. Everyone in the group gets these benefits (see [Google One benefits](https://one.google.com/benefits)):
+You can share this plan with up to 5 other people in a Google Family group. Everyone gets these (see [Google One benefits](https://one.google.com/benefits)):
 
-| Benefit | What is included | Shared or separate? |
+| Benefit | What you get | Shared or separate? |
 |---|---|---|
 | YouTube Premium | Ad-free YouTube for everyone | Shared family plan |
-| 30 TB storage | Google Drive, Gmail, and Google Photos | Shared pool |
-| Gemini + Workspace | Top Gemini tier plus AI in Gmail, Docs, Sheets, Meet, and Calendar | Private history and files per person |
-| [NotebookLM](https://notebooklm.google.com) | Up to 500 notebooks, watermark-free slides and infographics from your own PDFs and links | Private per person |
-| [Google Flow](https://flow.google) | Video, image, and music generation with 25,000 monthly AI credits | Shared credit pool |
+| 30 TB storage | Google Drive, Gmail and Google Photos | Shared pool |
+| Gemini + Workspace | Top Gemini limits plus AI inside Gmail, Docs, Sheets, Meet and Calendar | Separate history and files for each person |
+| [NotebookLM](https://notebooklm.google.com) | Up to 500 notebooks, slides and infographics from your PDFs and links, no watermark | Separate for each person |
+| [Google Flow](https://flow.google) | Video, image and music generation with 25,000 credits a month | Shared credits |
 
-One quick note on the 30 TB of storage: it's nice to have, though I still wouldn't recommend locking yourself into a cloud storage service like this.
+About the 30 TB storage: it is shared across everyone, though I wouldn't recommend getting locked into a cloud storage service like this.
 
-## What stays only on your own account
+## What stays only for you:
 
-A few parts of the plan stay tied to the plan manager and don't carry over to the rest of the family. You get 10% back in Google Store credit when you buy hardware from Google's official store, plus Google Home Premium for AI features and video history on Google cameras and doorbells.
+Some benefits only work for the account that pays for the plan and don't go to the family. You get 10% back as Google Store credit when you buy something from Google's store. You also get Google Home Premium, which gives you AI features and video history if you have Google cameras or doorbells at home.
 
-And then there is the [Google Developer Program](https://developers.google.com/program/my-benefits) bundle. I almost missed it until Masoud replied under my morning tweet pointing out the monthly Google Cloud credit—which sent me down a rabbit hole to see what else was sitting underneath:
+Then there is the [Google Developer Program](https://developers.google.com/program/my-benefits). I didn't know about this part until Masoud replied under my tweet and mentioned the monthly Google Cloud credit. That reply made me go look deeper to see what else is in this package:
 
 <blockquote class="twitter-tweet" align="center" data-conversation="none" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">یه ویژگی خیلی مهمش رو ننوشتی<br>حساب اولترا مبلغ 40 دلار هر ماه حساب Google Cloud رو شارژ میکنه که میتونی باهاش از تمام امکانات سرویس‌های ابری گوگل (حتی Gemini API) استفاده کنی<br>برای حساب پرو ۱۰ دلار در ماه میده <br>نکته: اینها رو باید دستی توی ai studio هر ماه فعال کنی</p>&mdash; Masoud (@masouwed) <a href="https://x.com/masouwed/status/2124132960135766215?ref_src=twsrc%5Etfw">November 21, 2026</a></blockquote>
 
-*In Persian, Masoud pointed out that Ultra includes monthly Google Cloud credit usable for the Gemini API—and that you have to claim it manually.*
+_In Persian, Masoud said Ultra gives you monthly Google Cloud credit that also works for the Gemini API, and you have to claim it manually._
 
-![Hands lifting the white consumer tray to reveal a hidden black developer compartment with a GPU, gold cards, and a server blade](/assets/img/blog/google-ai-ultra/reveal.png)
-*Lifting the everyday tray: the developer tools and credits sitting underneath*
+![Hands lifting the white top tray to reveal the black developer layer underneath with a GPU, gold cards and a server](/assets/img/blog/google-ai-ultra/reveal.png)
+_Under the top tray: the developer tools and credits._
 
-## The developer layer most people miss
+## The technical part (what surprised me):
 
-If you write code or build with AI, three benefits here carry a lot of weight on their own.
+If you code or work with AI tools, these three things alone are worth a lot.
 
-First is **$100 a month in Google Cloud and AI Studio credit**. Most posts and replies I saw said $40 a month, because the 20 TB plan gets $40, while the 30 TB tier gets $100 (details on Google's [plans and pricing page](https://developers.google.com/program/plans-and-pricing)). The monthly credits stack for 12 months before expiring, and you can spend them on the Gemini API or regular Google Cloud services.
+First, you get **$100 a month in Google Cloud and AI Studio credit**. Most places say $40 a month, because the 20 TB plan gets $40, while the 30 TB plan gets $100 (see [plans and pricing](https://developers.google.com/program/plans-and-pricing)). These credits stay valid for a year and add up, and you can spend them on the Gemini API or other Google Cloud services.
 
-Second is **[Google Colab](https://colab.research.google.com/signup) with 2,000 compute units a month**. That lets you run heavy video, audio, or ML workloads on strong Google GPUs instead of your own machine, and jobs can keep running in the background for up to 24 hours with the browser closed. What surprised me most is that Colab is no longer trapped in a browser tab—you can connect it directly to coding agents. I tested it the same night: a GPU on Google's servers came up in about 4 seconds, ran code, and shut right back down so it wouldn't burn units while idle. Just remember that Colab's local disk is temporary, so save anything you want to keep to Google Drive or GitHub.
+Second, you get **[Google Colab](https://colab.research.google.com/signup) with 2,000 compute units a month**. You can run heavy video, audio or AI training jobs on strong Google GPUs instead of your own PC, and they keep running for up to 24 hours even if you close the browser. What I really liked is that it doesn't have to stay inside a browser anymore. You can connect it directly to coding agents. I tried it that night: a GPU on Google's server started in 4 seconds, ran my code, and we turned it off right away so it wouldn't waste credits. Just keep in mind that files on that server are temporary, so save anything important to Google Drive or GitHub.
 
-Third is **[Jules](https://jules.google)**, Google's background coding agent. It connects to GitHub repositories, writes code and runs tests in a cloud VM, and allows up to 300 tasks a day on Ultra. I installed it, though I haven't run it on a real project yet. To start safely, I'd stick to public or non-sensitive repos.
+Third, you get **[Jules](https://jules.google)**. It connects to your GitHub repos, writes code and runs tests on Google's servers, up to 300 tasks a day. I just installed it and haven't used it on a real project yet. To start, it is better to connect only public or non-sensitive repos.
 
-Alongside those three, there are smaller extras like Firebase Studio cloud workspaces, monthly Google learning credits, and a joint course with NVIDIA.
+Next to these, there are a few smaller things like Firebase Studio cloud workspaces, monthly Google learning credits, and a joint course with NVIDIA.
 
-## Three day-one traps to avoid
+## Three traps on the first days:
 
-### 1. Your existing YouTube Family plan does not cancel automatically
+### 1. Separate YouTube Family doesn't cancel automatically
 
-When I signed up for Grok Bot earlier, they automatically canceled my previous X Premium subscription and refunded the unused portion.
+Earlier when I subscribed to Grok Bot, they automatically canceled my old X Premium plan and refunded the rest of it.
 
 <blockquote class="twitter-tweet" align="center" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">اشتراک grokbot‌ رو هم گرفتم 😶‍🌫️. ماه آینده یکی از سرویس‌های فعلی باید حذف بشه. جالب بود که خودشون اشتراک پریمیوم X رو ریفاند کردن و اشتراکم رو بردن روی SpaceX. یعنی تقریباً نصف هزینهٔ اصلی سرویس شارژ شدم.</p>&mdash; OMID 🍋 (@QDC98) <a href="https://x.com/QDC98/status/2114359460475088995?ref_src=twsrc%5Etfw">October 25, 2026</a></blockquote>
 
-*When I subscribed to Grok Bot earlier, X automatically refunded my existing Premium plan instead of double-billing me.*
+_When I got Grok Bot, X refunded my old Premium subscription automatically._
 
-Google did not do that. Upgrading to Ultra replaced my previous Google AI plan, but my standalone YouTube Family subscription kept running right alongside it. If you already pay for YouTube Family, cancel it manually on day one so you don't pay twice.
+Google didn't do that. Upgrading to Ultra replaced my old Google AI plan, but my separate YouTube Family subscription stayed active. If you already have one, cancel it by hand on day one so you don't pay twice.
 
-### 2. Don't activate the $100 Cloud credit on the wrong billing account
+### 2. Don't put the $100 credit on the wrong billing account
 
-Once you claim the monthly credit onto a Google Cloud billing account, it locks there and can't be moved. If your Google account still has an older billing profile from another country or currency, create the right billing account first before claiming anything. You also need a small prepaid cash deposit (around €5 in Germany) to unlock the Gemini API before it starts drawing from your monthly credits first.
+Once you activate this credit on a Google Cloud billing account, it gets locked there and you can't move it. If you still have an old billing account on your profile with another country or currency, make a new billing account first before activating the credit. Also, to start using the API, Google asks for a small prepaid deposit (about €5 in Germany), and after that it spends your monthly credits first.
 
-### 3. A few advertised features aren't available in Europe yet
+### 3. Things we still don't have in Europe
 
-Because of EU rules, several features people talk about online—like Gemini in Chrome and Auto Browse—aren't active in Germany yet. Google's Black Friday discounts also skip Ultra and apply only to lower tiers.
+Because of EU rules, some features you see in the news (like Gemini inside Chrome and Auto Browse) are not active in Germany yet. Google's Black Friday discount also skips the Ultra plan and only works on lower tiers.
 
-## Is it actually worth it?
+## Is it worth it?
 
-Honestly, €220 a month isn't cheap. If you only want a daily chatbot for yourself, it's way too much.
+Honestly, €220 a month is not cheap. If someone only wants it for daily chat by themselves, it is too expensive.
 
-For me it started to make sense once it replaced Claude, YouTube Family, and my previous Google plan, split across family, and gave me $100 a month in Cloud/API credits plus Colab GPUs that I will actually use every day.
+For me it made sense because it replaced Claude, YouTube Family and my old Google plan, it is shared with my family, and I actually use the $100 Cloud credit and Colab GPUs in my daily work.
 
-I'm going to watch my usage for a while too. If that $100 monthly API credit is enough to cover the bots that currently force me to keep a Codex subscription, I'll probably cancel Codex as well.
+I'll also keep an eye on my usage for a while. If that $100 monthly API credit can handle the bots I currently keep a Codex subscription for, I'll probably cancel Codex too.
 
-After a week or two of real daily work with it, I'll write about model quality and usage limits. If there's another useful perk buried in this plan that I missed, let me know on [X](https://x.com/QDC98).
+After one or two weeks of real use, I'll write about the model quality and usage limits. If there is another useful perk in this plan that I missed, let me know on [X](https://x.com/QDC98).
