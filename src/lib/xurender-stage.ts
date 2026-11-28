@@ -70,10 +70,24 @@ interface XuViewerNode extends HTMLElement {
     resetView?: () => unknown;
     destroy: () => void;
     resize?: () => void;
+    _handleResize?: () => void;
+    _userInteracted?: boolean;
+    _destroyed?: boolean;
+    _xuZoomBoundWrapped?: boolean;
     renderer?: { domElement?: HTMLCanvasElement };
     camera?: { position: { distanceTo: (t: unknown) => number } };
     controls?: { target: unknown; minDistance: number; maxDistance: number; update?: () => void };
   } | null;
+}
+
+function applyZoomBounds(v: NonNullable<XuViewerNode['viewer']>) {
+  if (!v.camera || !v.controls || v._destroyed) return;
+  const baseDist = v.camera.position.distanceTo(v.controls.target);
+  if (baseDist > 0) {
+    v.controls.minDistance = baseDist * 0.74;
+    v.controls.maxDistance = baseDist * 1.24;
+    v.controls.update?.();
+  }
 }
 
 function getDragSignal(): AbortSignal {
@@ -138,12 +152,18 @@ function mountStage(container: HTMLElement) {
       if (!reduceMotion) {
         v?.setHoverParallax?.(true, 0.16);
       }
-      if (v?.camera && v?.controls) {
-        const baseDist = v.camera.position.distanceTo(v.controls.target);
-        if (baseDist > 0) {
-          v.controls.minDistance = baseDist * 0.74;
-          v.controls.maxDistance = baseDist * 1.24;
-          v.controls.update?.();
+      if (v) {
+        applyZoomBounds(v);
+        if (!v._xuZoomBoundWrapped && typeof v._handleResize === 'function') {
+          v._xuZoomBoundWrapped = true;
+          const origHandleResize = v._handleResize.bind(v);
+          v._handleResize = () => {
+            const hadInteracted = Boolean(v._userInteracted);
+            origHandleResize();
+            if (!hadInteracted) {
+              applyZoomBounds(v);
+            }
+          };
         }
       }
       const canvas = v?.renderer?.domElement;
