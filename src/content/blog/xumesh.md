@@ -2,7 +2,7 @@
 title: "XuMesh - Turning a Single Photo into a Clean 3D Asset"
 date: 2026-11-28
 tags: [3d, project, ai, gltf, webgl, technical-artist]
-description: "I built a pipeline that takes one photo and turns it into a clean, watertight, UV-unwrapped glTF model with 2048px PBR textures. Spin all four test models live here."
+description: "Turn one photo into a clean, lightweight 3D model ready for the web or games. Spin all four live models directly on the page."
 meta: "v1 · 2026"
 translation: xumesh-fa
 image: "/assets/img/blog/xumesh/cover.jpg"
@@ -10,80 +10,45 @@ image: "/assets/img/blog/xumesh/cover.jpg"
 
 ## Idea:
 
-<div class="xu-stage" data-mode="post" data-default="chair" data-lang="en"></div>
+<div class="xu-stage" data-mode="post" data-lang="en"></div>
 
-_Spin any of the four test assets right here. The thumbnail in the corner is the single photo that went in. Rendered live in the browser with [Xurender](https://xurender.com)._
+AI models can already guess a 3D shape from a single photo, and from far away the result looks good. The trouble starts when you actually try to use it. Raw outputs are heavy, full of messy triangles and hidden surfaces inside, with uneven texture layouts that break or turn blurry in real-time tools.
 
-Image-to-3D models have gotten surprisingly good at guessing shapes from a single photo. The problem is what comes out of them. You usually get a huge mesh with millions of messy triangles, hidden junk geometry trapped inside, uneven UVs, blurry seams, and textures that fall apart the moment you drop the file into Blender, Unity, or a web viewer.
+I built XuMesh to bridge that gap. You give it one photo, and it turns it into a clean, lightweight 3D asset (`.glb`) ready for the web, Blender, or a game engine, with no manual cleanup.
 
-I wanted a pipeline that starts from a single photo and ends with a real, clean glTF 2.0 (`.glb`) asset you can actually use. Clean silhouette, no hidden interior faces, uniform UV density across every surface, baked 2048px PBR maps, and zero errors in the official Khronos glTF-Validator.
+## Photo to 3D:
 
-## What goes in and what comes out:
+<div class="compare" data-left="Photo" data-right="3D model" data-aria-label="Compare input photo and 3D model" data-tabs-label="Choose a model to compare" data-items='[{"label":"Cloudtilt Sneaker","before":"/assets/img/blog/xumesh/compare-cloudtilt-before.jpg","after":"/assets/img/blog/xumesh/compare-cloudtilt-after.jpg","altBefore":"Cloudtilt sneaker input photo","altAfter":"Cloudtilt sneaker 3D model render"},{"label":"Spider Turret","before":"/assets/img/blog/xumesh/compare-turret-before.jpg","after":"/assets/img/blog/xumesh/compare-turret-after.jpg","altBefore":"Spider turret input image","altAfter":"Spider turret 3D model render"},{"label":"Winter Glove","before":"/assets/img/blog/xumesh/compare-glove-before.jpg","after":"/assets/img/blog/xumesh/compare-glove-after.jpg","altBefore":"Winter glove input photo","altAfter":"Winter glove 3D model render"}]'></div>
 
-![Lounge chair input photo next to two studio renders of the final GLB](/assets/img/blog/xumesh/chair-photo-compare.jpg)
-_The lounge chair: original photo on the left, final imported glTF on the right._
+_Drag the line left or right to compare the original photo with the 3D result._
 
-For v1, I kept the focus narrow. One photo goes in, one clean unique-UV glTF asset comes out. No asset-specific rules, no manual cleanup in Blender, and no instancing yet.
+For this first version, I tested it on four very different subjects: a fabric-and-wood lounge chair, a mechanical spider turret, a real product photo of an On Cloudtilt sneaker, and a winter glove. All four live models at the top of the page are the exact outputs of the pipeline, floating right over the site with [Xurender](https://xurender.com).
 
-I tested it across four very different objects: a fabric-and-wood lounge chair, a hard-surface spider turret, an On Cloudtilt sneaker from a real product photo, and a black winter glove.
+## Clean under the hood:
 
-![Spider turret concept image next to two studio renders of the final GLB](/assets/img/blog/xumesh/turret-photo-compare.jpg)
-_Hard-surface test: the spider turret keeps its crisp armor plates, brass ammo belts, and four mechanical legs._
+A good 3D asset is not just a nice silhouette. Under the surface, the mesh needs to stay light and well-structured, and the texture map (UV layout) needs even detail everywhere so one side does not look sharp while the edge next to it turns blurry.
 
-![On Cloudtilt sneaker product photo next to two studio renders of the final GLB](/assets/img/blog/xumesh/cloudtilt-photo-compare.jpg)
-_Real product photo test: the Cloudtilt sneaker holds the hollow sole cavities and laces cleanly._
+![Six views of the lounge chair wrapped in an even UV checker grid](/assets/img/blog/xumesh/chair-checker.jpg)
+_An even UV checker pattern across both the fabric and the wood frame, keeping texture sharpness consistent everywhere._
 
-## How XuMesh cleans the mesh:
+Instead of a single flat color image, each exported model carries full 2K material textures for color, surface shine and roughness, fine surface depth, and soft contact shadows.
 
-Stage 1 uses TRELLIS.2 to turn the photo into a raw high-poly mesh and sparse PBR samples. Everything after that is what XuMesh owns.
+![The four 2K texture maps baked for the lounge chair](/assets/img/blog/xumesh/chair-maps.jpg)
+_The 2K material maps baked into the chair file: color, roughness and metalness, fine surface depth, and soft shadow._
 
-<ol class="flow">
-  <li><b>Photo to raw 3D</b><span>TRELLIS.2 generates a dense raw mesh and sparse PBR samples from one image</span></li>
-  <li><b>Clean high-poly</b><span>Repairs topology, strips hidden internal shells and cavities inside opaque parts, and smooths voxel stair-stepping while keeping sharp creases</span></li>
-  <li><b>Low-poly and bake cage</b><span>Simplifies to a watertight low-poly mesh (under 42K triangles by default) and builds a non-intersecting bake cage</span></li>
-  <li><b>Uniform UVs</b><span>Cuts and packs UV0 and UV1 with identical seams, zero overlaps, and one uniform packing scale across all charts</span></li>
-  <li><b>PBR baking and validation</b><span>Bakes 2048px base color and metallic/roughness natively, tangent normals and contact AO in Cycles, then validates the final GLB with Khronos glTF-Validator</span></li>
-</ol>
+## Where a single photo hits its limit:
 
-## The blurry rim problem:
+One photo only shows one side of an object, and no pipeline can know for sure what is hidden behind it. Spin the winter glove at the top of the page around to its palm: the back matches the photo closely, while the unseen palm had to be guessed, so its surface looks softer. Very small printed logos on a product photo can also soften a bit.
 
-One of the clearest bugs showed up on the lounge chair. In an earlier version, the fabric on top of the seat looked sharp, while the curved front rim right next to it looked soft and blurry. Different UV islands had ended up with different texel scales, and a seam ran right across that front edge.
+## At a glance:
 
-![Comparison of the earlier blurry chair seat rim against the fixed rim and checker map](/assets/img/blog/xumesh/chair-front-rim.jpg)
-_Top left: the earlier blurry rim. Right and bottom: after locking every UV chart to one global packing scale._
+Every model on this page is a single ready-to-use `.glb` file with 2K textures, light enough to load and spin smoothly right in the browser.
 
-Locking every chart to the exact same packing scale (`1.0` ratio across all materials and islands) and moving seam cuts off visible front rims fixed it. You can check the result directly with a numbered checker grid.
+| Model | Polygons (triangles) | File size |
+|---|---:|---:|
+| Lounge Chair | ~30,000 | 13.8 MB |
+| Spider Turret | ~48,000 | 23.1 MB |
+| On Cloudtilt Sneaker | ~40,000 | 8.0 MB |
+| Winter Glove | ~40,000 | 14.0 MB |
 
-![Six views of the lounge chair wrapped in a uniform UV checker grid](/assets/img/blog/xumesh/chair-checker.jpg)
-_Uniform checker density across both the fabric and the dark wood frame, with zero overlaps or flipped faces._
-
-## Baked maps:
-
-Instead of dumping a single baked color image, Stage 5 writes four full 2048px maps into the GLB with nearest-active Voronoi gutters so mipmaps do not bleed dark edges at a distance: base color, packed metallic/roughness, tangent-space normal map baked from the cleaned high-poly mesh, and a short-distance contact ambient occlusion map on UV1.
-
-![The four 2048px PBR texture maps for the chair: base color, packed metallic-roughness, tangent normal, and contact AO](/assets/img/blog/xumesh/chair-maps.jpg)
-_The four 2048px textures embedded in the chair GLB: base color (top left), packed metallic and roughness (top right), tangent normal (bottom left), and contact AO on UV1 (bottom right)._
-
-## What still breaks:
-
-Single-photo 3D has a real limit, and XuMesh cannot invent detail that the photo never showed. You can see this clearly on the winter glove. The back of the hand matches the input photo closely, including the stitching and wrist strap. Spin it around in the viewer above and look at the palm: Stage 1 had to guess that side, so the palm texture looks softer and blotchier than the back.
-
-![Winter glove input photo, matching back render, and the softer unseen palm side](/assets/img/blog/xumesh/glove-honesty-triptych.jpg)
-_Left: input photo. Middle: back of the glove in the final GLB. Right: the unseen palm side guessed from a single view._
-
-Small printed logos on the sneaker also soften a bit compared to the studio photo, because Stage 1 operates at finite voxel resolution before XuMesh cleans and bakes it.
-
-## Numbers:
-
-Every asset below is the unmodified non-instanced v1 GLB loaded in the viewer above. All four include 2048px PBR + Contact AO textures and pass Khronos glTF-Validator with 0 errors and 0 warnings.
-
-| Asset | Triangles | UV charts | UV fill | Density (p95/p5) | GLB size |
-|---|---:|---:|---:|---:|---:|
-| Lounge Chair | 30,108 | 101 | 61.5% | 1.06x | 13.8 MB |
-| Spider Turret | 48,174 | 604 | 45.1% | 1.19x | 23.1 MB |
-| On Cloudtilt Sneaker | 40,042 | 51 | 53.2% | 1.09x | 8.0 MB |
-| Winter Glove | 39,820 | 173 | 58.4% | 1.10x | 14.0 MB |
-
-The default triangle budget is 42,000 triangles per asset; the spider turret used a manual override to keep its 48K detail.
-
-XuMesh v1 is a private project for now, so the source code is not public. The live 3D previews on this page and in the [Showreel](/showreel) run directly on the exported GLBs using [Xurender](https://xurender.com).
+XuMesh v1 is a private project for now, so the source code is not public. The live 3D previews here and on the [Showreel](/showreel) run directly on the exported models with [Xurender](https://xurender.com).

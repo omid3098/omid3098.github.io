@@ -173,7 +173,7 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
     // Click a post picture to see it large; click again or press Esc to close.
     document.addEventListener('click', (e) => {
       const img = e.target instanceof HTMLImageElement ? e.target : null;
-      if (!img || !img.closest('.prose, .product-body') || img.closest('a')) return;
+      if (!img || !img.closest('.prose, .product-body') || img.closest('a, .compare')) return;
       let dlg = document.querySelector<HTMLDialogElement>('dialog.img-zoom');
       if (!dlg) {
         dlg = document.createElement('dialog');
@@ -190,9 +190,139 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
   </script>
 
   <script>
-    // <div class="compare" data-video data-poster data-left data-right>: one video with two pictures side by side
-    // (left half, right half), drawn on a canvas with a bar you drag to see one or the other.
+    // <div class="compare" ...>: interactive before/after slider for either:
+    //   1) a side-by-side comparison video (data-video, data-poster), or
+    //   2) two aligned images (data-before, data-after, or data-items JSON for switchable pairs).
+    interface CompareItem {
+      label: string;
+      before: string;
+      after: string;
+      altBefore?: string;
+      altAfter?: string;
+    }
+
+    function initImageCompare(box: HTMLElement) {
+      box.classList.add('ready', 'compare-image');
+      box.dir = 'ltr';
+
+      let items: CompareItem[] = [];
+      if (box.dataset.items) {
+        try {
+          const parsed = JSON.parse(box.dataset.items);
+          if (Array.isArray(parsed)) items = parsed;
+        } catch {
+          items = [];
+        }
+      }
+      if (!items.length && box.dataset.before && box.dataset.after) {
+        items = [{ label: '', before: box.dataset.before, after: box.dataset.after }];
+      }
+      if (!items.length) return;
+
+      const beforeImg = document.createElement('img');
+      beforeImg.className = 'compare-img compare-before';
+      beforeImg.draggable = false;
+
+      const afterImg = document.createElement('img');
+      afterImg.className = 'compare-img compare-after';
+      afterImg.draggable = false;
+
+      const line = document.createElement('div');
+      line.className = 'compare-line';
+      const knob = document.createElement('div');
+      knob.className = 'compare-knob';
+      knob.tabIndex = 0;
+      knob.setAttribute('role', 'slider');
+      knob.setAttribute('aria-label', box.dataset.ariaLabel || 'Compare before and after');
+      knob.setAttribute('aria-valuemin', '0');
+      knob.setAttribute('aria-valuemax', '100');
+      knob.textContent = '‹ ›';
+
+      const left = document.createElement('span');
+      left.className = 'compare-label left';
+      left.textContent = box.dataset.left || '';
+
+      const right = document.createElement('span');
+      right.className = 'compare-label right';
+      right.textContent = box.dataset.right || '';
+
+      box.append(beforeImg, afterImg, line, knob, left, right);
+
+      const loadItem = (item: CompareItem) => {
+        beforeImg.src = item.before;
+        beforeImg.alt = item.altBefore || box.dataset.left || '';
+        afterImg.src = item.after;
+        afterImg.alt = item.altAfter || box.dataset.right || '';
+      };
+      loadItem(items[0]);
+
+      let split = 0.5;
+      const place = () => {
+        const pct = split * 100;
+        line.style.left = knob.style.left = `${pct}%`;
+        afterImg.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        knob.setAttribute('aria-valuenow', String(Math.round(pct)));
+      };
+      const fromX = (x: number) => {
+        const r = box.getBoundingClientRect();
+        if (!r.width) return;
+        split = Math.min(1, Math.max(0, (x - r.left) / r.width));
+        place();
+      };
+
+      let dragging = false;
+      box.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        box.setPointerCapture(e.pointerId);
+        fromX(e.clientX);
+      });
+      box.addEventListener('pointermove', (e) => {
+        if (dragging) fromX(e.clientX);
+      });
+      box.addEventListener('pointerup', () => { dragging = false; });
+      box.addEventListener('pointercancel', () => { dragging = false; });
+      knob.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          split = Math.min(1, Math.max(0, split + (e.key === 'ArrowLeft' ? -0.05 : 0.05)));
+          place();
+          e.preventDefault();
+        }
+      });
+
+      if (items.length > 1) {
+        const tabs = document.createElement('div');
+        tabs.className = 'compare-tabs';
+        tabs.setAttribute('role', 'group');
+        tabs.setAttribute('aria-label', box.dataset.tabsLabel || 'Select comparison model');
+        const buttons: HTMLButtonElement[] = [];
+        items.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = idx === 0 ? 'compare-tab active' : 'compare-tab';
+          btn.textContent = item.label;
+          btn.setAttribute('aria-pressed', String(idx === 0));
+          btn.addEventListener('click', () => {
+            buttons.forEach((b, i) => {
+              const on = i === idx;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+            loadItem(item);
+          });
+          buttons.push(btn);
+          tabs.append(btn);
+        });
+        box.insertAdjacentElement('afterend', tabs);
+      }
+
+      place();
+    }
+
     function initCompare(box: HTMLElement) {
+      if (box.dataset.before || box.dataset.items) {
+        initImageCompare(box);
+        return;
+      }
       box.classList.add('ready');
       const W = 960, H = 540;
       const canvas = document.createElement('canvas');
