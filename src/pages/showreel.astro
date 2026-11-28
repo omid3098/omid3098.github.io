@@ -14,17 +14,16 @@ interface Tile {
   poster?: string;
   position?: string;  // object-position, to crop away titles baked into the image
   hero?: boolean;
+  xurender?: boolean; // live interactive 3D showcase rendered with Xurender
 }
 
 // Curated list. Linked tiles read title and year from their blog post and are skipped
 // when the post is missing or still a draft, so a draft never produces a broken link.
 const mainTiles: Tile[] = [
   {
-    slug: 'cryptoroomz', hero: true,
-    video: '/assets/img/games/cryptoroomz/video/water-drop.mp4',
-    poster: '/assets/img/showreel/cryptoroomz.jpg',
-    role: 'Technical artist and lead programmer',
-    caption: 'Interactive 3D rooms for a point-and-click adventure, made in Unity.',
+    slug: 'xumesh', hero: true, xurender: true,
+    role: 'Single photo to 3D · Live Xurender',
+    caption: 'Turn a single photo into a clean, watertight glTF 2.0 asset with uniform UVs and 2048px PBR textures. Drag to orbit any of the four test models.',
   },
   {
     slug: 'glass-shaders',
@@ -49,6 +48,13 @@ const mainTiles: Tile[] = [
     slug: 'openshadergraph',
     image: '/assets/img/blog/openshadergraph/OSG_01.png',
     caption: 'A node-based shader editor meant to work across engines.',
+  },
+  {
+    slug: 'cryptoroomz', hero: true,
+    video: '/assets/img/games/cryptoroomz/video/water-drop.mp4',
+    poster: '/assets/img/showreel/cryptoroomz.jpg',
+    role: 'Technical artist and lead programmer',
+    caption: 'Interactive 3D rooms for a point-and-click adventure, made in Unity.',
   },
   {
     slug: 'quvery',
@@ -136,6 +142,19 @@ const earlier = await buildTiles(earlierTiles, 600);
 
     <section class="showreel-grid fade-in">
       {main.map((tile) => {
+        if (tile.xurender) {
+          return (
+            <div class={`showreel-tile${tile.hero ? ' hero' : ''} showreel-interactive`}>
+              <div class="xu-stage xu-stage-showreel" data-mode="showreel" data-default="chair" data-lang="en"></div>
+              <a class="showreel-info showreel-info-link" href={tile.href}>
+                {(tile.role || tile.year) && <span class="showreel-tag">{[tile.role, tile.year].filter(Boolean).join(' · ')}</span>}
+                <h2 class="showreel-title">{tile.title}</h2>
+                <p class="showreel-caption">{tile.caption}</p>
+                <span class="showreel-read-link">Read the write-up <span aria-hidden="true">&rarr;</span></span>
+              </a>
+            </div>
+          );
+        }
         const Tag = tile.href ? 'a' : 'div';
         return (
           <Tag class={`showreel-tile${tile.hero ? ' hero' : ''}`} href={tile.href}>
@@ -220,6 +239,9 @@ const earlier = await buildTiles(earlierTiles, 600);
 </Base>
 
 <script>
+  import { bindXurenderStages } from '../lib/xurender-stage';
+  bindXurenderStages();
+
   // The clips act like GIFs: they loop silently and only run while at least a quarter of
   // them is on screen. With reduced motion nothing plays and the poster stays.
   document.addEventListener('astro:page-load', () => {

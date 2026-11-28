@@ -821,8 +821,9 @@ body {
   color: var(--text-dim);
   margin-top: 0.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem 1rem;
 }
 
 .post-tags {
@@ -1206,6 +1207,200 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 .showreel-earlier-grid .showreel-caption { font-size: 0.78rem; line-height: 1.5; }
 .showreel-earlier-grid .showreel-tag { margin-top: 0.15rem; }
 
+.showreel-info-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.showreel-info-link:hover .showreel-title,
+.showreel-info-link:focus-visible .showreel-title { color: var(--accent); }
+.showreel-info-link:hover .showreel-tag,
+.showreel-info-link:focus-visible .showreel-tag { color: var(--accent); background: var(--accent-glow); }
+.showreel-read-link {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+/* ===== XURENDER INTERACTIVE 3D STAGE ===== */
+.xu-stage {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.xu-stage-showreel {
+  margin: 0;
+}
+
+.xu-stage-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  background: radial-gradient(ellipse 76% 68% at 50% 45%, #4a4d58 0%, #2a2c34 62%, #1f2026 100%);
+  overflow: hidden;
+}
+
+.xu-stage-showreel .xu-stage-viewport {
+  aspect-ratio: 21 / 9;
+  min-height: 360px;
+  max-height: 460px;
+}
+
+.xu-stage-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.xu-stage-viewer:active {
+  cursor: grabbing;
+}
+
+.xu-stage-status {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(22, 22, 24, 0.82);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.xu-stage-status.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.xu-stage-ref {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 92px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(22, 22, 24, 0.86);
+  z-index: 2;
+}
+
+.prose .xu-stage-ref img,
+.xu-stage-ref img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 5px;
+  cursor: zoom-in;
+}
+
+.xu-stage-ref-label {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-muted);
+  padding-bottom: 2px;
+}
+
+.xu-stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.xu-stage-models,
+.xu-stage-tools,
+.xu-stage-lights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.xu-pill,
+.xu-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.xu-pill:hover,
+.xu-tool-btn:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+
+.xu-pill.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.xu-tool-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.xu-tool-btn.active {
+  color: var(--text);
+  border-color: var(--text-dim);
+  background: var(--bg-card-hover);
+}
+
+.xu-stage-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid rgba(46, 46, 51, 0.6);
+  background: var(--bg-sidebar);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.xu-stage-footer a,
+.xu-stage-credit a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.xu-stage-credit {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
 /* ===== PRODUCT PAGE (a project post that opens like the project's home page) ===== */
 .content:has(.product) { max-width: 1180px; }
 .product { padding-bottom: 64px; }
@@ -1463,6 +1658,12 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
   .product-prompt { padding: 16px; }
   .product-prompt .product-btn { width: 100%; justify-content: center; }
   .prose .gallery { grid-template-columns: 1fr; }
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .xu-stage-viewport,
+  .xu-stage-showreel .xu-stage-viewport { aspect-ratio: 4 / 3; min-height: 280px; max-height: none; }
+  .xu-stage-ref { width: 68px; top: 8px; inset-inline-start: 8px; }
+  .xu-stage-controls { padding: 10px 12px; }
+  .xu-stage-footer { padding: 8px 12px 10px; }
 }
 
 /* Five nav links don't fit beside the name on narrow phones: give them their own row */

@@ -245,6 +245,11 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
     });
   </script>
 
+  <script>
+    import { bindXurenderStages } from '../lib/xurender-stage';
+    bindXurenderStages();
+  </script>
+
   {frontmatter.mermaid && (
     <script is:inline type="module" data-astro-rerun>
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
