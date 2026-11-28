@@ -16,9 +16,9 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     labelFa: 'صندلی راحتی',
     src: '/assets/models/xumesh/chair.glb',
     initialRotationY: 0.48,
-    exposure: 2.0,
+    exposure: 2.1,
     lighting: 'studio',
-    fitScale: 1.26,
+    fitScale: 0.8,
   },
   {
     id: 'turret',
@@ -28,7 +28,7 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     initialRotationY: -0.35,
     exposure: 3.4,
     lighting: 'warm',
-    fitScale: 1.28,
+    fitScale: 0.78,
   },
   {
     id: 'cloudtilt',
@@ -38,7 +38,7 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     initialRotationY: -0.65,
     exposure: 1.08,
     lighting: 'studio',
-    fitScale: 1.24,
+    fitScale: 0.76,
   },
   {
     id: 'glove',
@@ -48,7 +48,7 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     initialRotationY: Math.PI + 0.52,
     exposure: 3.4,
     lighting: 'studio',
-    fitScale: 1.2,
+    fitScale: 0.82,
   },
 ];
 
@@ -71,6 +71,8 @@ interface XuViewerNode extends HTMLElement {
     destroy: () => void;
     resize?: () => void;
     renderer?: { domElement?: HTMLCanvasElement };
+    camera?: { position: { distanceTo: (t: unknown) => number } };
+    controls?: { target: unknown; minDistance: number; maxDistance: number; update?: () => void };
   } | null;
 }
 
@@ -112,7 +114,7 @@ function mountStage(container: HTMLElement) {
     viewer.setAttribute('tone-mapping', 'neutral');
     viewer.setAttribute('preset', 'hero');
     viewer.setAttribute('fit-scale', String(model.fitScale));
-    viewer.setAttribute('enable-zoom', 'false');
+    viewer.setAttribute('enable-zoom', 'true');
     viewer.setAttribute('auto-rotate', 'false');
     viewer.setAttribute('exposure', String(model.exposure));
     viewer.setAttribute('initial-rotation-y', String(model.initialRotationY));
@@ -132,10 +134,19 @@ function mountStage(container: HTMLElement) {
 
     viewer.addEventListener('xu:load', () => {
       status.classList.add('hidden');
+      const v = viewer.viewer;
       if (!reduceMotion) {
-        viewer.viewer?.setHoverParallax?.(true, 0.16);
+        v?.setHoverParallax?.(true, 0.16);
       }
-      const canvas = viewer.viewer?.renderer?.domElement;
+      if (v?.camera && v?.controls) {
+        const baseDist = v.camera.position.distanceTo(v.controls.target);
+        if (baseDist > 0) {
+          v.controls.minDistance = baseDist * 0.74;
+          v.controls.maxDistance = baseDist * 1.24;
+          v.controls.update?.();
+        }
+      }
+      const canvas = v?.renderer?.domElement;
       if (canvas) {
         canvas.style.cursor = 'grab';
       }

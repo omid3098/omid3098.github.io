@@ -20,7 +20,7 @@ XuMesh رو ساختم تا همین فاصله رو پر کنه: یه عکس م
 
 ## از عکس به سه‌بعدی:
 
-<div class="compare" data-left="عکس ورودی" data-right="مدل سه‌بعدی" data-aria-label="مقایسه عکس ورودی و مدل سه‌بعدی" data-tabs-label="انتخاب مدل برای مقایسه" data-items='[{"label":"کتانی Cloudtilt","before":"/assets/img/blog/xumesh/compare-cloudtilt-before.jpg","after":"/assets/img/blog/xumesh/compare-cloudtilt-after.jpg","altBefore":"عکس ورودی کتانی Cloudtilt","altAfter":"رندر مدل سه‌بعدی کتانی Cloudtilt"},{"label":"تارِت عنکبوتی","before":"/assets/img/blog/xumesh/compare-turret-before.jpg","after":"/assets/img/blog/xumesh/compare-turret-after.jpg","altBefore":"تصویر ورودی تارت عنکبوتی","altAfter":"رندر مدل سه‌بعدی تارت عنکبوتی"},{"label":"دستکش زمستانی","before":"/assets/img/blog/xumesh/compare-glove-before.jpg","after":"/assets/img/blog/xumesh/compare-glove-after.jpg","altBefore":"عکس ورودی دستکش زمستانی","altAfter":"رندر مدل سه‌بعدی دستکش زمستانی"}]'></div>
+<div class="compare" data-left="عکس ورودی" data-right="مدل سه‌بعدی" data-aria-label="مقایسه عکس ورودی و مدل سه‌بعدی" data-tabs-label="انتخاب مدل برای مقایسه" data-items='[{"label":"صندلی راحتی","before":"/assets/img/blog/xumesh/compare-chair-before.jpg","after":"/assets/img/blog/xumesh/compare-chair-after.jpg","altBefore":"عکس ورودی صندلی راحتی","altAfter":"رندر مدل سه‌بعدی صندلی راحتی"},{"label":"تارِت عنکبوتی","before":"/assets/img/blog/xumesh/compare-turret-before.jpg","after":"/assets/img/blog/xumesh/compare-turret-after.jpg","altBefore":"تصویر ورودی تارت عنکبوتی","altAfter":"رندر مدل سه‌بعدی تارت عنکبوتی"}]'></div>
 
 _خط وسط رو به چپ و راست بکشین تا تفاوت عکس اولیه و مدل سه‌بعدی رو ببینین._
 

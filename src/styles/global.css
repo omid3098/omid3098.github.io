@@ -1317,8 +1317,8 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 .xu-tile-viewer {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  min-height: 200px;
+  aspect-ratio: 4 / 3;
+  min-height: 236px;
   background: transparent;
   border: 0;
   outline: none;
@@ -1327,7 +1327,7 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 
 .xu-gallery-showreel .xu-tile-viewer {
   aspect-ratio: 1 / 1;
-  min-height: 220px;
+  min-height: 248px;
 }
 
 .xu-tile-viewer canvas {

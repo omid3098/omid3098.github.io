@@ -18,7 +18,7 @@ I built XuMesh to bridge that gap. You give it one photo, and it turns it into a
 
 ## Photo to 3D:
 
-<div class="compare" data-left="Photo" data-right="3D model" data-aria-label="Compare input photo and 3D model" data-tabs-label="Choose a model to compare" data-items='[{"label":"Cloudtilt Sneaker","before":"/assets/img/blog/xumesh/compare-cloudtilt-before.jpg","after":"/assets/img/blog/xumesh/compare-cloudtilt-after.jpg","altBefore":"Cloudtilt sneaker input photo","altAfter":"Cloudtilt sneaker 3D model render"},{"label":"Spider Turret","before":"/assets/img/blog/xumesh/compare-turret-before.jpg","after":"/assets/img/blog/xumesh/compare-turret-after.jpg","altBefore":"Spider turret input image","altAfter":"Spider turret 3D model render"},{"label":"Winter Glove","before":"/assets/img/blog/xumesh/compare-glove-before.jpg","after":"/assets/img/blog/xumesh/compare-glove-after.jpg","altBefore":"Winter glove input photo","altAfter":"Winter glove 3D model render"}]'></div>
+<div class="compare" data-left="Photo" data-right="3D model" data-aria-label="Compare input photo and 3D model" data-tabs-label="Choose a model to compare" data-items='[{"label":"Lounge Chair","before":"/assets/img/blog/xumesh/compare-chair-before.jpg","after":"/assets/img/blog/xumesh/compare-chair-after.jpg","altBefore":"Lounge chair input photo","altAfter":"Lounge chair 3D model render"},{"label":"Spider Turret","before":"/assets/img/blog/xumesh/compare-turret-before.jpg","after":"/assets/img/blog/xumesh/compare-turret-after.jpg","altBefore":"Spider turret input image","altAfter":"Spider turret 3D model render"}]'></div>
 
 _Drag the line left or right to compare the original photo with the 3D result._
 
