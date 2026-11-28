@@ -5,6 +5,7 @@ export interface XuModelSpec {
   src: string;
   initialRotationY: number;
   exposure: number;
+  lighting: 'studio' | 'warm';
   fitScale: number;
 }
 
@@ -15,7 +16,8 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     labelFa: 'صندلی راحتی',
     src: '/assets/models/xumesh/chair.glb',
     initialRotationY: 0.48,
-    exposure: 1.56,
+    exposure: 2.0,
+    lighting: 'studio',
     fitScale: 1.26,
   },
   {
@@ -24,7 +26,8 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     labelFa: 'تارِت عنکبوتی',
     src: '/assets/models/xumesh/turret.glb',
     initialRotationY: -0.35,
-    exposure: 1.66,
+    exposure: 3.4,
+    lighting: 'warm',
     fitScale: 1.28,
   },
   {
@@ -34,6 +37,7 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     src: '/assets/models/xumesh/cloudtilt.glb',
     initialRotationY: -0.65,
     exposure: 1.08,
+    lighting: 'studio',
     fitScale: 1.24,
   },
   {
@@ -42,7 +46,8 @@ export const XUMESH_MODELS: XuModelSpec[] = [
     labelFa: 'دستکش زمستانی',
     src: '/assets/models/xumesh/glove.glb',
     initialRotationY: Math.PI + 0.52,
-    exposure: 1.84,
+    exposure: 3.4,
+    lighting: 'studio',
     fitScale: 1.2,
   },
 ];
@@ -103,7 +108,7 @@ function mountStage(container: HTMLElement) {
     viewer.setAttribute('transparent', '');
     viewer.setAttribute('shadow', 'soft');
     viewer.setAttribute('shadow-opacity', '0.46');
-    viewer.setAttribute('lighting', 'studio');
+    viewer.setAttribute('lighting', model.lighting);
     viewer.setAttribute('tone-mapping', 'neutral');
     viewer.setAttribute('preset', 'hero');
     viewer.setAttribute('fit-scale', String(model.fitScale));
