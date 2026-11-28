@@ -216,7 +216,7 @@ function mountStage(container: HTMLElement) {
 
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
-    resetBtn.className = 'xu-tool-btn';
+    resetBtn.className = 'xu-tool-btn xu-reset-btn';
     resetBtn.textContent = isFa ? 'نمای اول' : 'Reset view';
     resetBtn.addEventListener('click', () => {
       viewer.viewer?.resetView();

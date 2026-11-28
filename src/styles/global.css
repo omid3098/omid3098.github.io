@@ -502,6 +502,10 @@ body {
   color: var(--text);
 }
 
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
 .prose h3 {
   font-family: var(--serif);
   font-size: 1.15rem;
@@ -1287,7 +1291,7 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 92px;
+  width: 96px;
   padding: 4px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -1307,10 +1311,11 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 }
 
 .xu-stage-ref-label {
-  font-size: 0.68rem;
-  line-height: 1.2;
+  font-size: 12px;
+  line-height: 1.3;
   text-align: center;
   color: var(--text-muted);
+  white-space: nowrap;
   padding-bottom: 2px;
 }
 
@@ -1326,12 +1331,22 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 }
 
 .xu-stage-models,
-.xu-stage-tools,
 .xu-stage-lights {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.xu-stage-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 100%;
+  gap: 8px 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(46, 46, 51, 0.55);
 }
 
 .xu-pill,
@@ -1367,13 +1382,25 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
 .xu-tool-btn {
   min-height: 32px;
   padding: 0 10px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
 }
 
 .xu-tool-btn.active {
   color: var(--text);
   border-color: var(--text-dim);
   background: var(--bg-card-hover);
+}
+
+.xu-reset-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-dim);
+}
+
+.xu-reset-btn:hover {
+  color: var(--accent);
+  border-color: transparent;
+  background: var(--accent-glow);
 }
 
 .xu-stage-footer {
@@ -1659,9 +1686,10 @@ a.showreel-tile:focus-visible .showreel-tag { color: var(--accent); background: 
   .product-prompt .product-btn { width: 100%; justify-content: center; }
   .prose .gallery { grid-template-columns: 1fr; }
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .page-header { padding: 1.2rem 0 1.4rem; }
   .xu-stage-viewport,
   .xu-stage-showreel .xu-stage-viewport { aspect-ratio: 4 / 3; min-height: 280px; max-height: none; }
-  .xu-stage-ref { width: 68px; top: 8px; inset-inline-start: 8px; }
+  .xu-stage-ref { width: 84px; top: 8px; inset-inline-start: 8px; }
   .xu-stage-controls { padding: 10px 12px; }
   .xu-stage-footer { padding: 8px 12px 10px; }
 }

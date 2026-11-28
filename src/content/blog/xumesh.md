@@ -61,8 +61,8 @@ _Uniform checker density across both the fabric and the dark wood frame, with ze
 
 Instead of dumping a single baked color image, Stage 5 writes four full 2048px maps into the GLB with nearest-active Voronoi gutters so mipmaps do not bleed dark edges at a distance: base color, packed metallic/roughness, tangent-space normal map baked from the cleaned high-poly mesh, and a short-distance contact ambient occlusion map on UV1.
 
-![Base color, roughness, metallic, tangent normal, contact AO, and packed metallic-roughness maps for the chair](/assets/img/blog/xumesh/chair-maps.jpg)
-_All four 2048px textures embedded in the chair GLB._
+![The four 2048px PBR texture maps for the chair: base color, packed metallic-roughness, tangent normal, and contact AO](/assets/img/blog/xumesh/chair-maps.jpg)
+_The four 2048px textures embedded in the chair GLB: base color (top left), packed metallic and roughness (top right), tangent normal (bottom left), and contact AO on UV1 (bottom right)._
 
 ## What still breaks:
 
