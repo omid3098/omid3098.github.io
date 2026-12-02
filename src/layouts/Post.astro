@@ -57,7 +57,19 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
       </div>
       {frontmatter.hero.film && (
         <div class="product-frame product-clip">
-          <video class="product-film" src={frontmatter.hero.film} poster={frontmatter.hero.filmPoster} width="1920" height="1080" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label={frontmatter.hero.filmAlt || undefined}></video>
+          <video
+            class="product-film"
+            src={frontmatter.hero.film}
+            poster={frontmatter.hero.filmPoster}
+            width="1920"
+            height="1080"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={frontmatter.hero.filmAlt || undefined}
+          ></video>
         </div>
       )}
     </header>
@@ -145,13 +157,30 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
   </script>
 
   <script>
-    // The opening film plays like a GIF. With reduced motion it stays paused on its poster, with controls.
+    let cleanupFilm: (() => void) | undefined;
+    document.addEventListener('astro:before-swap', () => {
+      cleanupFilm?.();
+      cleanupFilm = undefined;
+    });
     document.addEventListener('astro:page-load', () => {
+      cleanupFilm?.();
+      cleanupFilm = undefined;
       const film = document.querySelector<HTMLVideoElement>('video.product-film');
-      if (!film || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      film.removeAttribute('autoplay');
-      film.pause();
-      film.controls = true;
+      if (!film) return;
+      const mq = matchMedia('(prefers-reduced-motion: reduce)');
+      const updateMotion = () => {
+        if (mq.matches) {
+          film.loop = false;
+          film.pause();
+        } else {
+          film.muted = true;
+          film.loop = true;
+          film.play().catch(() => {});
+        }
+      };
+      updateMotion();
+      mq.addEventListener('change', updateMotion);
+      cleanupFilm = () => mq.removeEventListener('change', updateMotion);
     });
   </script>
 

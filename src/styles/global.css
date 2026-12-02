@@ -1413,7 +1413,8 @@ body.xu-orbiting * {
 .product-btn.primary:hover { background: var(--accent); filter: brightness(1.08); }
 .product-frame { padding: 8px; border-radius: 16px; background: var(--bg-card); box-shadow: 0 0 0 1px var(--border); }
 .product-frame img, .product-film { display: block; width: 100%; height: auto; border-radius: 8px; }
-.product-film { aspect-ratio: 16 / 9; background: #e2e0dc; }
+.product-film { aspect-ratio: 16 / 9; background: var(--bg); }
+.product-film:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .product-clip { margin-top: 32px; }
 .product-section { margin-top: 96px; }
 .product h2 { margin: 0 0 32px; text-align: center; font-family: var(--serif); font-weight: 300; font-size: 32px; line-height: 1.25; color: var(--text); }
