@@ -1418,19 +1418,22 @@ body.xu-orbiting * {
 .product-clip { margin-top: 32px; }
 .product-section { margin-top: 96px; }
 .product h2 { margin: 0 0 32px; text-align: center; font-family: var(--serif); font-weight: 300; font-size: 32px; line-height: 1.25; color: var(--text); }
-.bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .tile {
   display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px;
   background: var(--bg-card); box-shadow: 0 0 0 1px var(--border); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tile:hover { transform: translateY(-4px); }
-.tile.w2 { grid-column: span 2; }
-.tile img { display: block; width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; }
-.tile-text { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
+.tile img, .tile .keys { width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; }
+.tile img { display: block; height: auto; cursor: zoom-in; }
+.tile-text { display: flex; flex-direction: column; gap: 4px; }
 .tile b { font-weight: 500; font-size: 16px; color: var(--text); }
 .tile p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
 .tile .big { font-family: var(--serif); font-weight: 300; font-size: 64px; line-height: 1; color: var(--accent); }
-.keys { display: flex; align-items: center; gap: 8px; }
+.tile .keys {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border);
+}
 .keys kbd {
   display: grid; place-items: center; min-width: 64px; height: 64px; padding: 0 16px; border-radius: 12px;
   background: var(--bg); box-shadow: 0 0 0 1px var(--border), 0 4px 0 var(--border);
@@ -1645,7 +1648,6 @@ body.xu-orbiting * {
   .product-section, .product-install { margin-top: 64px; }
   .product h2 { font-size: 26px; }
   .bento { grid-template-columns: 1fr; }
-  .tile.w2 { grid-column: auto; }
   .tile { padding: 16px; }
   .product-prompt { padding: 16px; }
   .product-prompt .product-btn { width: 100%; justify-content: center; }
