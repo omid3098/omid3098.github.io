@@ -1,26 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 192" role="img" aria-labelledby="title desc">
-  <title id="title">One Tangram 6+1 lookup row in RGBA8UI</title>
-  <desc id="desc">Six texels of four unsigned bytes. Texel 0 stores the four heights. Texels 1 to 3 store left and right ends at the lower and upper edges of each band. Texels 4 and 5 store the Far1 triangle vertices. The blue bytes are the validity markers.</desc>
-  <path fill="#161618" d="M0 0h960v192H0z"/>
-  <path fill="#232328" stroke="#515159" d="M24 64h912v72H24z M176 64v72m152-72v72m152-72v72m152-72v72m152-72v72"/>
-  <path stroke="#515159" d="M24 56v-8h608v8m0 0v-8h304v8" fill="none"/>
-  <g fill="#d2d2d2" font-family="system-ui,sans-serif" text-anchor="middle">
-    <g font-size="23" font-weight="600">
-      <text x="328" y="34">Tangram 6 · 16 B</text>
-      <text x="784" y="34">Far1 · 8 B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 268" role="img" aria-labelledby="title desc">
+  <title id="title">Tangram 6+1 · one compact lookup row</title>
+  <desc id="desc">Read the four Tangram texels first, then the two Far1 texels. Each cell holds four bytes. A zero in either highlighted flag makes that method use a card.</desc>
+  <rect width="488" height="268" rx="8" fill="#161618"/>
+  <g fill="#232328" stroke="#515159">
+    <path d="M12 46h464v76H12z M128 46v76m116-76v76m116-76v76"/>
+    <path d="M12 181h464v72H12z M244 181v72"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#d2d2d2">
+    <g font-size="21" font-weight="600">
+      <text x="12" y="32">Tangram 6 · 16 B</text>
+      <text x="12" y="166">Far1 · 8 B</text>
     </g>
-    <g fill="#a7a7ac" font-size="17">
-      <text x="100" y="89">0 · Heights</text><text x="252" y="89">1 · Band A</text><text x="404" y="89">2 · Band B</text>
-      <text x="556" y="89">3 · Band C</text><text x="708" y="89">4 · A and B</text><text x="860" y="89">5 · C and flag</text>
+    <g text-anchor="end" fill="#6cb4ee" font-size="18">
+      <text x="475" y="32">y₃ = 0: card</text>
+      <text x="475" y="166">z = 0: card</text>
     </g>
-    <g font-size="21">
-      <text x="100" y="119">y₀ y₁ y₂ <tspan fill="#6cb4ee">y₃</tspan></text>
-      <text x="252" y="119">l₀ r₀ l₁ r₁</text><text x="404" y="119">l₀ r₀ l₁ r₁</text><text x="556" y="119">l₀ r₀ l₁ r₁</text>
-      <text x="708" y="119">aₓ aᵧ bₓ bᵧ</text><text x="860" y="119">cₓ cᵧ <tspan fill="#6cb4ee">z</tspan> 0</text>
+    <g text-anchor="middle" fill="#bcbcc2" font-size="18">
+      <text x="70" y="74">0 · Heights</text><text x="186" y="74">1 · Band A</text>
+      <text x="302" y="74">2 · Band B</text><text x="418" y="74">3 · Band C</text>
+      <text x="128" y="208">4 · A, B</text><text x="360" y="208">5 · C, flag</text>
     </g>
-    <g fill="#a7a7ac" font-size="18">
-      <text x="328" y="164">−0.25 to 1.25 · y₃ = 0 marks a fallback</text>
-      <text x="784" y="164">−1.25 to 2.25 · z = 0 marks a fallback</text>
+    <g text-anchor="middle" font-size="22">
+      <text x="70" y="104">y₀ y₁ y₂ <tspan fill="#6cb4ee">y₃</tspan></text>
+      <text x="186" y="104">l₀ r₀ l₁ r₁</text><text x="302" y="104">l₀ r₀ l₁ r₁</text><text x="418" y="104">l₀ r₀ l₁ r₁</text>
+      <text x="128" y="239">aₓ aᵧ bₓ bᵧ</text><text x="360" y="239">cₓ cᵧ <tspan fill="#6cb4ee">z</tspan> 0</text>
     </g>
   </g>
 </svg>

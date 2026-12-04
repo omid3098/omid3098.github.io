@@ -1418,6 +1418,17 @@ body.xu-orbiting * {
   max-width: 980px;
 }
 
+.rtl .prose:has(.tangram-embed) :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+
+.rtl .prose:has(.tangram-embed) td code {
+  white-space: nowrap;
+}
+
 .prose:has(.tangram-embed) > :not(.tangram-embed):not(.tangram-video) {
   max-width: 680px;
   margin-inline: auto;
@@ -1743,7 +1754,9 @@ body.xu-orbiting * {
   .prose .gallery { grid-template-columns: 1fr; }
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   .prose pre { padding: 12px; font-size: 13px; }
-  .prose .tangram-embed iframe { height: 468px; }
+  .prose .tangram-embed iframe { height: 420px; }
+  .content:has(.tangram-embed) .page-header { padding: 0.5rem 0 1rem; }
+  .content:has(.tangram-embed) .page-title { font-size: 1.65rem; line-height: 1.25; }
   .page-header { padding: 1.2rem 0 1.4rem; }
   .xu-gallery-showreel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .xu-tile-viewer,
