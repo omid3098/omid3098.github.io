@@ -57,7 +57,7 @@ The Far1 mesh uses 4 corners with indices `[0, 1, 2, 0, 2, 3]`. On valid LUT row
 
 ## How to build it in your engine:
 
-<a href="/demos/tangram-impostors/tangram-6-plus-1-source-3d0369d.zip" download>Download the reference source (ZIP, 3d0369d)</a>. It includes the runnable WebGL2 demo, baked rows and certificates, and the offline baker. Extract it and run these from the folder with `package.json`, using Node.js 22 or newer and npm.
+Get the [reference source on GitHub](https://github.com/omid3098/tangram-impostors). It includes the runnable WebGL2 demo, baked rows and certificates, and the offline baker. Clone it and run these from the folder with `package.json`, using Node.js 22 or newer and npm.
 
 ```sh
 npm ci
@@ -101,7 +101,7 @@ Below `2.35R`, below the elevation limit, or on an invalid row, the shader falls
 
 To sanity-check your LUT indexing, test the `+Z` horizon direction `(0, 0, 1)`: it must hit **row `390`** at `8R` and **row `782`** at `4R`.
 
-The ZIP uses **60 bytes per row** (15 texels), including the Strips and Star comparisons. A Tangram and Far1 port can upload **6 `RGBA8UI` texels per row** (24 bytes, about 21 KB per species).
+The reference repo uses **60 bytes per row** (15 texels), including the Strips and Star comparisons. A Tangram and Far1 port can upload **6 `RGBA8UI` texels per row** (24 bytes, about 21 KB per species).
 
 Follow `bakeCutoutsAndVerify` in `src/core/cutouts.ts`. Decode the full `896 * 60`-byte buffer and validate the atlas certificate. Use the card if the data or certificate cannot be read. A row is valid when every contributing tile passes (skip zero-weight tiles only on horizon rows). For each row, use the `row * 60` source offset, clear byte `3` if invalid, set byte `22` to `1` if valid and `0` otherwise, then copy the first 24 bytes to `row * 24`. Use nearest filtering and no mipmaps.
 
