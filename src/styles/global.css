@@ -1423,10 +1423,7 @@ body.xu-orbiting * {
   max-width: 100%;
   overflow-wrap: anywhere;
   vertical-align: baseline;
-}
-
-.rtl .prose:has(.tangram-embed) td code {
-  white-space: nowrap;
+  text-align: left;
 }
 
 .prose:has(.tangram-embed) > :not(.tangram-embed):not(.tangram-video) {

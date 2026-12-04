@@ -42,8 +42,6 @@ Trees naturally divide along height: trunk at the bottom, wider lower boughs, an
 ![Broadleaf, Conifer, and Windswept tree silhouettes wrapped in Tangram 6 cutouts](/assets/img/blog/tangram-impostors/species-strip.jpg)
 _Broadleaf, Conifer, and Windswept trees wrapped in 1 to 3 stacked trapezoids._
 
-If you prefer a short visual walkthrough first, here is a 77-second breakdown of how the cutout, LUT, and 50k-tree forest fit together:
-
 <video class="tangram-video" src="/assets/video/blog/tangram-6-plus-1.mp4" poster="/assets/img/blog/tangram-impostors/video-poster.jpg" width="1080" height="1080" controls playsinline preload="none" aria-label="77-second Tangram 6+1 visual explainer video"></video>
 
 _77-second walkthrough from empty card overdraw to the 50,000-tree forest timings._
@@ -69,7 +67,9 @@ npm run bake:cutouts -- broadleaf
 
 Open `dist/index.html` to try the reference. The one-species bake checks containment on every row and runs the holdout before printing the path to `baked-broadleaf.ts`. Copy its `broadleaf` entry into `src/core/baked-cutouts.ts` and rebuild to use the new data.
 
-To bake your own tree, replace `broadleaf` in `createProceduralTree` (`src/core/trees.ts`) with one centered, non-indexed triangle mesh with vertex normals and colors. Match the sample's scale and set the old `broadleaf` depth overrides in `scripts/cutout-reference-depth.ts` to `[]`. If the CPU bake fails atlas validation, or your foliage is textured, bake from your renderer's actual atlases. In the demo, save the two RGBA8 buffers returned by `bakeOctahedralAtlases` in `src/core/octahedral.ts`. Load those same `albedoBytes` and `normalDepthBytes` in `bakeSpecies` in place of `cpuBakeAtlases`, then rebake. Use the same atlases at runtime.
+Replace `broadleaf` in `createProceduralTree` (`src/core/trees.ts`) with a centered, non-indexed triangle mesh. Match its scale, vertex normals and colors. Clear the old `broadleaf` overrides in `scripts/cutout-reference-depth.ts` to `[]`.
+
+For textured leaves, sample the leaf alpha and discard transparent fragments at the material's cutoff before writing **either** atlas. The demo's bake shader treats mesh fragments as opaque. You can also supply both atlases from an engine that already applies that cutoff. If the CPU certificate fails, use the rendered atlases. Take `albedoBytes` and `normalDepthBytes` from `bakeOctahedralAtlases` in `src/core/octahedral.ts`, pass them to `bakeSpecies` instead of `cpuBakeAtlases`, and rebake. Use those atlases at runtime.
 
 ### 1. Atlas setup:
 
@@ -169,12 +169,12 @@ The Conifer at `85°` is one example where Star 16 covers less area. Looking alm
 ![Octahedral atlas tiles and Conifer elevation area curve showing the 85 degree crossover](/assets/img/blog/tangram-impostors/atlas-curve.jpg)
 _Conifer shaded area across 0 to 85 degrees, including the 85 degree crossover where Star 16 has smaller area._
 
-Tangram 6+1 drew the forest faster in these WebGL2 runs on an AMD Radeon integrated GPU with 4x MSAA. The baseline was unstretched Star 16 with no Far1. The GPU timer measured the full draw, so these numbers give one combined time for vertex work, triangle setup, and shading.
+Tangram 6+1 drew the forest faster in these WebGL2 runs on an AMD Radeon integrated GPU with 4x MSAA. The baseline was unstretched Star 16 with no Far1. The GPU timer covered the whole forest, including the near and far draws.
 
 ![50,000-tree forest showing Tangram 6 mid-range and Far1 distant LOD tinting](/assets/img/blog/tangram-impostors/forest-lod.jpg)
 _50,000-tree forest split at 18 px screen height between Tangram 6 and Far1._
 
-GPU time per draw, in milliseconds.
+Median GPU time to render the forest, in milliseconds.
 
 | 50k-tree scene | Card 2 | Star 16 | Tangram 6+1 | vs Star 16 |
 |---|---:|---:|---:|---:|
