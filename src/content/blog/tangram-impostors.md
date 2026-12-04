@@ -69,7 +69,7 @@ Open `dist/index.html` to try the reference. The one-species bake checks contain
 
 Replace `broadleaf` in `createProceduralTree` (`src/core/trees.ts`) with a centered, non-indexed triangle mesh. Match its scale, vertex normals and colors. Clear the old `broadleaf` overrides in `scripts/cutout-reference-depth.ts` to `[]`.
 
-For textured leaves, sample the leaf alpha and discard transparent fragments at the material's cutoff before writing **either** atlas. The demo's bake shader treats mesh fragments as opaque. You can also supply both atlases from an engine that already applies that cutoff. If the CPU certificate fails, use the rendered atlases. Take `albedoBytes` and `normalDepthBytes` from `bakeOctahedralAtlases` in `src/core/octahedral.ts`, pass them to `bakeSpecies` instead of `cpuBakeAtlases`, and rebake. Use those atlases at runtime.
+For textured leaves, sample the leaf alpha and discard transparent fragments at the material's cutoff before writing **either** atlas. The demo's bake shader treats mesh fragments as opaque. You can also supply both atlases from an engine that already applies that cutoff. If the CPU certificate fails, use the rendered atlases. In `bakeSpecies` (`scripts/cutout-baker.ts`), load the saved `albedoBytes` and `normalDepthBytes` from `bakeOctahedralAtlases` (`src/core/octahedral.ts`) in place of `cpuBakeAtlases(species)`, then rebake. Use those atlases at runtime.
 
 ### 1. Atlas setup:
 
