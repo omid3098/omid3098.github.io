@@ -161,6 +161,18 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
     document.addEventListener('astro:before-swap', () => {
       cleanupFilm?.();
       cleanupFilm = undefined;
+      // Release embedded WebGL2 demo contexts before Astro swaps the DOM across route or language changes.
+      document.querySelectorAll<HTMLIFrameElement>('.tangram-embed iframe').forEach((frame) => {
+        try {
+          const win = frame.contentWindow;
+          win?.dispatchEvent(new Event('pagehide'));
+          win?.document.querySelectorAll('canvas').forEach((canvas) => {
+            const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+            gl?.getExtension('WEBGL_lose_context')?.loseContext();
+          });
+        } catch {}
+        frame.src = 'about:blank';
+      });
     });
     document.addEventListener('astro:page-load', () => {
       cleanupFilm?.();
@@ -226,6 +238,8 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
       label: string;
       before: string;
       after: string;
+      left?: string;
+      right?: string;
       altBefore?: string;
       altAfter?: string;
     }
@@ -278,10 +292,14 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
       box.append(beforeImg, afterImg, line, knob, left, right);
 
       const loadItem = (item: CompareItem) => {
+        const leftLabel = item.left || box.dataset.left || '';
+        const rightLabel = item.right || box.dataset.right || '';
         beforeImg.src = item.before;
-        beforeImg.alt = item.altBefore || box.dataset.left || '';
+        beforeImg.alt = item.altBefore || leftLabel;
         afterImg.src = item.after;
-        afterImg.alt = item.altAfter || box.dataset.right || '';
+        afterImg.alt = item.altAfter || rightLabel;
+        left.textContent = leftLabel;
+        right.textContent = rightLabel;
       };
       loadItem(items[0]);
 
@@ -313,6 +331,10 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
       knob.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           split = Math.min(1, Math.max(0, split + (e.key === 'ArrowLeft' ? -0.05 : 0.05)));
+          place();
+          e.preventDefault();
+        } else if (e.key === 'Home' || e.key === 'End') {
+          split = e.key === 'Home' ? 0 : 1;
           place();
           e.preventDefault();
         }

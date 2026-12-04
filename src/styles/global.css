@@ -559,8 +559,8 @@ body {
 }
 
 .prose blockquote {
-  border-left: 2px solid var(--accent);
-  padding-left: 1.2rem;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1.2rem;
   color: var(--text-dim);
   font-style: italic;
 }
@@ -580,7 +580,7 @@ body {
 .prose th { color: var(--text-muted); font-weight: 500; }
 
 .prose ul, .prose ol {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
   margin-bottom: 1.2rem;
 }
 
@@ -709,7 +709,7 @@ body {
 
 .compare-label.left { left: 10px; }
 .compare-label.right { right: 10px; }
-.rtl .compare-label { font-family: var(--farsi); }
+.rtl .compare-label { font-family: var(--farsi); direction: rtl; unicode-bidi: isolate; }
 
 .prose .compare.compare-image {
   aspect-ratio: 4 / 3;
@@ -843,6 +843,18 @@ body {
 .rtl .prose h2,
 .rtl .prose h3 {
   font-family: var(--farsi);
+}
+
+.rtl .prose pre {
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.rtl .prose code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* ===== POST LIST (writing page) ===== */
@@ -1392,6 +1404,83 @@ body.xu-orbiting * {
   text-underline-offset: 2px;
 }
 
+/* ===== TANGRAM INTERACTIVE DEMO EMBED ===== */
+.content:has(.tangram-embed) {
+  max-width: 1120px;
+}
+
+.content:has(.tangram-embed) .page-header {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.prose:has(.tangram-embed) {
+  max-width: 980px;
+}
+
+.prose:has(.tangram-embed) > :not(.tangram-embed):not(.tangram-video) {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.tangram-embed {
+  width: min(980px, 100%);
+  margin: 0 auto 24px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.prose .tangram-embed iframe {
+  display: block;
+  width: 100%;
+  height: 520px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-sidebar);
+}
+
+.tangram-embed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.tangram-embed-bar a {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tangram-embed-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose video.tangram-video {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 24px auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sidebar);
+}
+
 /* ===== PRODUCT PAGE (a project post that opens like the project's home page) ===== */
 .content:has(.product) { max-width: 1180px; }
 .product { padding-bottom: 64px; }
@@ -1613,9 +1702,9 @@ body.xu-orbiting * {
 
   .sidebar-photo { width: 40px; height: 40px; margin-bottom: 0; border-width: 1.5px; }
   .sidebar-photo:hover { transform: scale(1.05); }
-  .sidebar-name { font-size: 0.95rem; text-align: left; margin-bottom: 0; }
+  .sidebar-name { font-size: 0.95rem; text-align: start; margin-bottom: 0; }
   .sidebar-title, .sidebar-location { display: none; }
-  .sidebar-nav { flex-direction: row; width: auto; margin-left: auto; gap: 0; }
+  .sidebar-nav { flex-direction: row; width: auto; margin-inline-start: auto; gap: 0; }
   .sidebar-nav a { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
   .sidebar-nav a::before { display: none; }
   .sidebar-nav a:hover { padding-left: 0.65rem; }
@@ -1653,6 +1742,8 @@ body.xu-orbiting * {
   .product-prompt .product-btn { width: 100%; justify-content: center; }
   .prose .gallery { grid-template-columns: 1fr; }
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .prose pre { padding: 12px; font-size: 13px; }
+  .prose .tangram-embed iframe { height: 468px; }
   .page-header { padding: 1.2rem 0 1.4rem; }
   .xu-gallery-showreel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .xu-tile-viewer,
@@ -1666,7 +1757,7 @@ body.xu-orbiting * {
 /* Five nav links don't fit beside the name on narrow phones: give them their own row */
 @media (max-width: 560px) {
   .sidebar { flex-wrap: wrap; row-gap: 0.5rem; }
-  .sidebar-nav { width: 100%; margin-left: 0; justify-content: space-between; }
+  .sidebar-nav { width: 100%; margin-inline-start: 0; justify-content: space-between; }
   .sidebar-nav a, .sidebar-nav a:hover { padding: 0.35rem 0.4rem; }
 }
 
