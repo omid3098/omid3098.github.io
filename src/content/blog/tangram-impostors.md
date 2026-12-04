@@ -27,7 +27,7 @@ I saw [Lincoln Margison's post on X](https://x.com/LincolnMargison/status/212793
 
 I wanted to see if we could cut the same empty area with far fewer triangles. That turned into **Tangram 6+1**: instead of 16 radial rays, each view folds up to 3 stacked horizontal trapezoids around the tree (2 to 6 active triangles), and switches to a single 1-triangle cutout when a tree gets small on screen.
 
-Spin the tree above, turn on wireframe, or switch between Broadleaf, Conifer, and Windswept. To time your GPU, <a href="/demos/tangram-impostors/?lang=en&amp;theme=dark#forest" data-astro-reload>open the 50,000-tree forest</a>. On a phone, scroll past the scene to run the benchmark and see the results.
+Spin the tree above, toggle **Wire** to see the triangles, or switch between Broadleaf, Conifer, and Windswept. To time your GPU, <a href="/demos/tangram-impostors/?lang=en&amp;theme=dark#forest" data-astro-reload>open 50k Forest</a>. On a phone, scroll past the scene to run the benchmark and see the results.
 
 ## Why 3 trapezoids instead of 16 rays:
 
@@ -174,11 +174,13 @@ Tangram 6+1 drew the forest faster in these WebGL2 runs on an AMD Radeon integra
 ![50,000-tree forest showing Tangram 6 mid-range and Far1 distant LOD tinting](/assets/img/blog/tangram-impostors/forest-lod.jpg)
 _50,000-tree forest split at 18 px screen height between Tangram 6 and Far1._
 
+GPU time per draw, in milliseconds.
+
 | 50k-tree scene | Card 2 | Star 16 | Tangram 6+1 | vs Star 16 |
 |---|---:|---:|---:|---:|
-| Broadleaf, camera 8° | 103.11 ms | 120.23 ms | 98.13 ms | -18% |
-| Conifer, camera 85° | 25.92 ms | 25.69 ms | 20.75 ms | -19% |
-| Windswept, camera 85° | 22.28 ms | 23.10 ms | 17.04 ms | -26% |
+| Broadleaf, camera 8° | 103.11 | 120.23 | 98.13 | -18% |
+| Conifer, camera 85° | 25.92 | 25.69 | 20.75 | -19% |
+| Windswept, camera 85° | 22.28 | 23.10 | 17.04 | -26% |
 
 The <a href="/demos/tangram-impostors/?lang=en&amp;theme=dark#forest" data-astro-reload>forest benchmark</a> also reports Star 16+1, which uses the same Far1 split as Tangram 6+1. Run it to see both comparisons on your GPU.
 
