@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 192" role="img" aria-labelledby="title desc">
+  <title id="title">One Tangram 6+1 lookup row in RGBA8UI</title>
+  <desc id="desc">Six texels of four unsigned bytes. Texel 0 stores the four heights. Texels 1 to 3 store left and right ends at the lower and upper edges of each band. Texels 4 and 5 store the Far1 triangle vertices. The blue bytes are the validity markers.</desc>
+  <path fill="#161618" d="M0 0h960v192H0z"/>
+  <path fill="#232328" stroke="#515159" d="M24 64h912v72H24z M176 64v72m152-72v72m152-72v72m152-72v72m152-72v72"/>
+  <path stroke="#515159" d="M24 56v-8h608v8m0 0v-8h304v8" fill="none"/>
+  <g fill="#d2d2d2" font-family="system-ui,sans-serif" text-anchor="middle">
+    <g font-size="23" font-weight="600">
+      <text x="328" y="34">Tangram 6 · 16 B</text>
+      <text x="784" y="34">Far1 · 8 B</text>
+    </g>
+    <g fill="#a7a7ac" font-size="17">
+      <text x="100" y="89">0 · Heights</text><text x="252" y="89">1 · Band A</text><text x="404" y="89">2 · Band B</text>
+      <text x="556" y="89">3 · Band C</text><text x="708" y="89">4 · A and B</text><text x="860" y="89">5 · C and flag</text>
+    </g>
+    <g font-size="21">
+      <text x="100" y="119">y₀ y₁ y₂ <tspan fill="#6cb4ee">y₃</tspan></text>
+      <text x="252" y="119">l₀ r₀ l₁ r₁</text><text x="404" y="119">l₀ r₀ l₁ r₁</text><text x="556" y="119">l₀ r₀ l₁ r₁</text>
+      <text x="708" y="119">aₓ aᵧ bₓ bᵧ</text><text x="860" y="119">cₓ cᵧ <tspan fill="#6cb4ee">z</tspan> 0</text>
+    </g>
+    <g fill="#a7a7ac" font-size="18">
+      <text x="328" y="164">−0.25 to 1.25 · y₃ = 0 marks a fallback</text>
+      <text x="784" y="164">−1.25 to 2.25 · z = 0 marks a fallback</text>
+    </g>
+  </g>
+</svg>
