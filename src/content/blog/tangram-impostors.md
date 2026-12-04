@@ -27,7 +27,7 @@ I saw [Lincoln Margison's post on X](https://x.com/LincolnMargison/status/212793
 
 I wanted to see if we could cut the same empty area with far fewer triangles. That turned into **Tangram 6+1**: instead of 16 radial rays, each view folds up to 3 stacked horizontal trapezoids around the tree (2 to 6 active triangles), and switches to a single 1-triangle cutout when a tree gets small on screen.
 
-Spin the live WebGL2 demo above, turn wireframe on, switch between Broadleaf, Conifer, and Windswept, or jump into the 50,000-tree forest and run the benchmark on your own GPU.
+Spin the tree above, turn on wireframe, or switch between Broadleaf, Conifer, and Windswept. To time your GPU, <a href="/demos/tangram-impostors/?lang=en&amp;theme=dark#forest" data-astro-reload>open the 50,000-tree forest</a>. On a phone, scroll past the scene to run the benchmark and see the results.
 
 ## Why 3 trapezoids instead of 16 rays:
 
@@ -37,7 +37,7 @@ _Drag the divider or switch tabs to compare the plain 2-triangle card and 16-tri
 
 A 16-ray star fan always starts from one center point, so every ray has to cover both neighboring wedges without clipping twigs. That leaves pockets of empty space around asymmetric canopies and narrow trunks, while still submitting 16 triangles per tree.
 
-Trees naturally divide along height: trunk at the bottom, wider lower boughs, and a tapering crown. Three stacked horizontal trapezoids follow those slanted sides directly. When a tree only needs 1 or 2 bands from a given angle (like overhead pole views), the unused bands collapse to zero area in the vertex shader, so the GPU rasterizes only 2, 4, or 6 active triangles from one static 3-quad mesh.
+Trees naturally divide along height: trunk at the bottom, wider lower boughs, and a tapering crown. Up to three stacked trapezoids follow those sides. The vertex shader collapses unused bands. A pointed band can also collapse one triangle. Windswept row `86` has five triangles with the seam pad alone. MSAA padding can open the tip back up.
 
 ![Broadleaf, Conifer, and Windswept tree silhouettes wrapped in Tangram 6 cutouts](/assets/img/blog/tangram-impostors/species-strip.jpg)
 _Broadleaf, Conifer, and Windswept trees wrapped in 1 to 3 stacked trapezoids._
@@ -50,7 +50,7 @@ _77-second walkthrough from empty card overdraw to the 50,000-tree forest timing
 
 ## The 1-triangle far LOD:
 
-Once a distant tree shrinks below `18 px` tall on screen, even 6 triangles are mostly tiny subpixel slivers that hurt quad occupancy. At that distance, we swap the instanced draw to **Far1**: a single minimum-area enclosing triangle baked into the same lookup row.
+Once a tree shrinks below `18 px` tall on screen, we switch to **Far1**, a conservative enclosing triangle baked into the same lookup row. The baker expands candidate triangles before rounding and keeps the smallest tested fit that still covers the hull. A smaller fit may exist on the byte grid.
 
 ![Distant tree enclosed by a single Far1 cutout triangle](/assets/img/blog/tangram-impostors/far-triangle.jpg)
 _Far1 packs the whole distant silhouette into one tight enclosing triangle._
@@ -59,7 +59,17 @@ The Far1 mesh uses 4 corners with indices `[0, 1, 2, 0, 2, 3]`. On valid LUT row
 
 ## How to build it in your engine:
 
-Everything below matches the exact code running in the demo, so you can drop the bake and shader straight into Unity, Unreal, Godot, or a custom renderer.
+<a href="/demos/tangram-impostors/tangram-6-plus-1-source-3d0369d.zip" download>Download the reference source (ZIP, 3d0369d)</a>. It includes the runnable WebGL2 demo, baked rows and certificates, and the offline baker. Extract it and run these from the folder with `package.json`, using Node.js 22 or newer and npm.
+
+```sh
+npm ci
+npm run build
+npm run bake:cutouts -- broadleaf
+```
+
+Open `dist/index.html` to try the reference. The one-species bake checks containment on every row and runs the holdout before printing the path to `baked-broadleaf.ts`. Copy its `broadleaf` entry into `src/core/baked-cutouts.ts` and rebuild to use the new data.
+
+To bake your own tree, replace `broadleaf` in `createProceduralTree` (`src/core/trees.ts`) with one centered, non-indexed triangle mesh with vertex normals and colors. Match the sample's scale and set the old `broadleaf` depth overrides in `scripts/cutout-reference-depth.ts` to `[]`. If the CPU bake fails atlas validation, or your foliage is textured, bake from your renderer's actual atlases. In the demo, save the two RGBA8 buffers returned by `bakeOctahedralAtlases` in `src/core/octahedral.ts`. Load those same `albedoBytes` and `normalDepthBytes` in `bakeSpecies` in place of `cpuBakeAtlases`, then rebake. Use the same atlases at runtime.
 
 ### 1. Atlas setup:
 
@@ -73,7 +83,7 @@ The first texture holds Albedo in RGB and binary Alpha in A (`0.5` cutoff, or `0
   <li><b>Bake the 64-view atlas</b><span>Render Albedo+Alpha and World Normal+Depth with a 4 px gutter per 256 px tile and 4 rings of edge bleed.</span></li>
   <li><b>Build an atlas certificate</b><span>Summarize each 4x4 px block as a 16-bit dilated alpha mask plus [minDepth-1, maxDepth+1] so runtime can fall back to the card if the atlas changes.</span></li>
   <li><b>Trace conservative support per LUT row</b><span>Walk a 256x256 card quadtree with interval bounds across every pose, barycentric blend weight, depth parallax shift, and distance tier to collect horizontal [left, right] spans.</span></li>
-  <li><b>Fit 1 to 3 trapezoids + Far1 triangle</b><span>Search 1-band, 2-band, and 3-band Y splits, fit outward-quantized hull slopes (or a safe band box at byte limits), and fit the minimum enclosing triangle around the convex hull.</span></li>
+  <li><b>Fit 1 to 3 trapezoids + Far1 triangle</b><span>Search 1 to 3 bands and round the hull edges outward. If a rounded edge reaches a byte limit, use a conservative bounding box for that band. Enclose the convex hull in Far1 and check coverage after quantization.</span></li>
   <li><b>Holdout check</b><span>Verify exact containment on all 896 rows, then raster-test 1,018 poses x 4 sampling modes (4,072 cases per species) for 0 clipped pixels.</span></li>
 </ol>
 
@@ -87,11 +97,13 @@ Why `896` rows instead of `98`? At closer distances, perspective ray shift and 3
 | `392-783` | Upper hemisphere (`+392`) | Near (`2.35R` to `< 6R`) |
 | `784-895` | `112` below-horizon rows (`784 + 56*near + 14*edge + seg`) | `sin(elev) >= -0.205` (about `-11.8°`) |
 
-Below `2.35R`, steeper than `-0.205`, or on an invalid row, the shader falls back to the full 2-triangle card. On overhead pole view triangles `48` and `49`, it switches from an upright card basis to the continuous hemi-octahedral basis so the card does not twist at the zenith.
+Below `2.35R`, below the elevation limit, or on an invalid row, the shader falls back to the full 2-triangle card. On certified cuts at overhead view triangles `48` and `49`, it uses the hemi-octahedral basis to avoid twisting at the zenith.
 
 To sanity-check your LUT indexing, test the `+Z` horizon direction `(0, 0, 1)`: it must hit **row `390`** at `8R` and **row `782`** at `4R`.
 
-Each row packs into **6 `RGBA8UI` texels (24 bytes/row, ~21 KB per species)**:
+The ZIP uses **60 bytes per row** (15 texels), including the Strips and Star comparisons. A Tangram and Far1 port can upload **6 `RGBA8UI` texels per row** (24 bytes, about 21 KB per species).
+
+Follow `bakeCutoutsAndVerify` in `src/core/cutouts.ts`. Decode the full `896 * 60`-byte buffer and validate the atlas certificate. Use the card if the data or certificate cannot be read. A row is valid when every contributing tile passes (skip zero-weight tiles only on horizon rows). For each row, use the `row * 60` source offset, clear byte `3` if invalid, set byte `22` to `1` if valid and `0` otherwise, then copy the first 24 bytes to `row * 24`. Use nearest filtering and no mipmaps.
 
 ![Single-row 24-byte RGBA8UI LUT layout for Tangram 6 and Far1](/assets/img/blog/tangram-impostors/lut-layout.svg)
 _Six RGBA8UI texels per row: 16 bytes for Tangram 6 and 8 bytes for Far1._
@@ -105,12 +117,12 @@ _Six RGBA8UI texels per row: 16 bytes for Tangram 6 and 8 bytes for Far1._
 
 ### 4. Vertex decode, seam pad, and MSAA guard:
 
-Submit a static 3-quad mesh (12 vertices, 6 triangles) with attribute `aPatchCorner = (band, corner)`. Unused bands collapse to `vec2(0.0)`, adjacent bands overlap by a `1/1024` seam pad to prevent T-junction cracks, and under 4x MSAA a slope-aware `guard` expands edges outward so off-center subsamples never clip:
+The excerpt shows the band decode and `1/1024` seam overlap. For the full vertex and fragment shaders, start at `createImpostorMaterial` in `src/engine/shaders.ts`. Use `selectCutoutRow` in `src/core/octahedral.ts` for the CPU row lookup and the vertex shader's `main` for its GPU counterpart. Route out-of-range poses to `fallbackUV` before fetching the LUT. That function opens one full-card quad and collapses the other bands.
 
 ```glsl
 // Tangram 6: 3 quads (12 verts), aPatchCorner=(band,c)
 vec4 lut(int col, int row) {
-  return vec4(texelFetch(uLut, ivec2(col, row), 0))
+  return vec4(texelFetch(uCutoutLut, ivec2(col, row), 0))
     * (1.0 / 255.0);
 }
 vec2 decodeTangram(int row, float guard, out bool ok) {
@@ -140,7 +152,7 @@ vec2 decodeTangram(int row, float guard, out bool ok) {
 }
 ```
 
-With MSAA off, pass `guard = 0.0`. Keep the `18 px` screen-height LOD split separate from the `6R`/`2.35R` LUT distance tiers: split visible trees into one Tangram 6 instanced draw (`>= 18 px`) and one Far1 instanced draw (`< 18 px`).
+With MSAA off, use `guard = 0.0`. With 4x MSAA and alpha-to-coverage, `createImpostorMaterial` sets `uSampleGuard = 0.405 / min(w * Pxx, h * Pyy)` from the viewport and projection. The vertex shader scales it by farthest clip W, inverse world-space card half-extent, and plane tilt. Draw Tangram 6 at `18 px` of screen height and above, and Far1 below it. The `6R` and `2.35R` thresholds select LUT rows by distance.
 
 ## Where it wins and where it doesn't:
 
@@ -152,12 +164,12 @@ Averaged across all 392 far-tier upper-hemisphere LUT rows (before runtime MSAA 
 | Conifer | 20.0% | 43.1% | 51.5% |
 | Windswept | 13.8% | 34.7% | 42.4% |
 
-There is one honest area crossover. Looking almost straight down at the Conifer (`85°` elevation), the silhouette turns round, so Star 16's 16 radial rays hug it tighter (`39.6%` Star 16 vs `44.7%` Tangram 6):
+The Conifer at `85°` is one example where Star 16 covers less area. Looking almost straight down, the silhouette turns round and the radial rays fit it more closely (`39.6%` for Star 16, `44.7%` for Tangram 6).
 
 ![Octahedral atlas tiles and Conifer elevation area curve showing the 85 degree crossover](/assets/img/blog/tangram-impostors/atlas-curve.jpg)
 _Conifer shaded area across 0 to 85 degrees, including the 85 degree crossover where Star 16 has smaller area._
 
-In the 50,000-tree forest (WebGL2, 4x MSAA, GPU timer queries on an AMD Radeon integrated GPU), Tangram 6+1 still beats Star 16 even at that `85°` crossover, because cutting 16 triangles down to 2-6 (and 1 far) saves more vertex and setup work than a 5-point area gap costs:
+Tangram 6+1 drew the forest faster in these WebGL2 runs on an AMD Radeon integrated GPU with 4x MSAA. The baseline was unstretched Star 16 with no Far1. The GPU timer measured the full draw, so these numbers give one combined time for vertex work, triangle setup, and shading.
 
 ![50,000-tree forest showing Tangram 6 mid-range and Far1 distant LOD tinting](/assets/img/blog/tangram-impostors/forest-lod.jpg)
 _50,000-tree forest split at 18 px screen height between Tangram 6 and Far1._
@@ -168,7 +180,7 @@ _50,000-tree forest split at 18 px screen height between Tangram 6 and Far1._
 | Conifer, camera 85° | 25.92 ms | 25.69 ms | 20.75 ms | -19% |
 | Windswept, camera 85° | 22.28 ms | 23.10 ms | 17.04 ms | -26% |
 
-Those timings come from one integrated GPU in WebGL2, so discrete GPUs and native engines will see different ratios. You can switch the live demo at the top to **Forest (50k)** and run the benchmark directly on your machine. And remember the LUT bounds: below `2.35R` or steeper than `-11.8°` below horizon, it falls back to the full card (close up, your engine should already be on the real 3D mesh).
+The <a href="/demos/tangram-impostors/?lang=en&amp;theme=dark#forest" data-astro-reload>forest benchmark</a> also reports Star 16+1, which uses the same Far1 split as Tangram 6+1. Run it to see both comparisons on your GPU.
 
 ## Credits:
 
