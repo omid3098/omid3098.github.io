@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -27,8 +27,12 @@ export async function resolveImage(imagePath: string, width = 800) {
   return optimized.src;
 }
 
+export function isListedPost({ data }: CollectionEntry<'blog'>) {
+  return !data.draft && !data.unlisted && !(data.translation && data.lang !== 'en');
+}
+
 export async function getSortedPosts(): Promise<ContentItem[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft && !(data.translation && data.lang !== 'en'));
+  const posts = await getCollection('blog', isListedPost);
 
   const sortedItems = posts
     .map((post) => ({
@@ -39,7 +43,7 @@ export async function getSortedPosts(): Promise<ContentItem[]> {
       image: post.data.image || '',
       order: post.data.order || 0,
       date: post.data.date,
-      href: `/writing/${post.id}`,
+      href: `/writing/${post.id}${post.id === 'tangram-impostors-v3' ? '/' : ''}`,
     }))
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 

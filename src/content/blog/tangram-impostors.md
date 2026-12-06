@@ -1,4 +1,5 @@
 ---
+unlisted: true
 title: "Tangram 6+1 - Tighter Octahedral Impostor Cutouts in 2 to 6 Triangles"
 date: 2026-12-04
 tags: [rendering, shaders, impostors, webgl, graphics, technical-artist]

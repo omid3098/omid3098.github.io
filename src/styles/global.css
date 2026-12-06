@@ -1405,6 +1405,11 @@ body.xu-orbiting * {
 }
 
 /* ===== TANGRAM INTERACTIVE DEMO EMBED ===== */
+/* Keep the listing title paired with the v3 post when the URL ends in a slash. */
+.content-item[href="/writing/tangram-impostors-v3/"] .item-title {
+  view-transition-name: title-tangram-impostors-v3;
+}
+
 .content:has(.tangram-embed) {
   max-width: 1120px;
 }
@@ -1426,7 +1431,7 @@ body.xu-orbiting * {
   text-align: left;
 }
 
-.prose:has(.tangram-embed) > :not(.tangram-embed):not(.tangram-video) {
+.prose:has(.tangram-embed) > :not(.tangram-embed):not(.tangram-video, .tangram-video-wide) {
   max-width: 680px;
   margin-inline: auto;
 }
@@ -1483,6 +1488,17 @@ body.xu-orbiting * {
   max-width: 540px;
   height: auto;
   aspect-ratio: 1 / 1;
+  margin: 24px auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sidebar);
+}
+
+.prose video.tangram-video-wide {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   margin: 24px auto;
   border: 1px solid var(--border);
   border-radius: 12px;

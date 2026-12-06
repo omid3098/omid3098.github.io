@@ -13,6 +13,7 @@ const blog = defineCollection({
     lang: z.enum(['en', 'fa']).optional().default('en'),
     dir: z.enum(['ltr', 'rtl']).optional().default('ltr'),
     draft: z.boolean().optional().default(false),
+    unlisted: z.boolean().optional().default(false),
     mermaid: z.boolean().optional().default(false),
     order: z.number().optional().default(0),
     wide: z.boolean().optional().default(false),
