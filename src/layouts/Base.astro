@@ -15,6 +15,7 @@ interface Props {
   publishedDate?: Date;
   tags?: string[];
   type?: 'website' | 'article';
+  unlisted?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   publishedDate,
   tags,
   type = 'website',
+  unlisted,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://www.omid-saadat.com';
@@ -56,7 +58,7 @@ const jsonLd = type === 'article'
 ---
 
 <!DOCTYPE html>
-<html lang={lang} dir={dir}>
+<html lang={lang} dir={dir} data-pagefind-ignore={unlisted ? "all" : undefined}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -12,6 +12,7 @@ interface Props {
     dir?: string;
     mermaid?: boolean;
     translation?: string;
+    unlisted?: boolean;
     hero?: {
       tagline: string;
       sub?: string;
@@ -36,7 +37,7 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
 });
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description} image={frontmatter.image} publishedDate={frontmatter.date} tags={frontmatter.tags} lang={lang} dir={dir} activePage="writing" type="article">
+<Base title={frontmatter.title} description={frontmatter.description} image={frontmatter.image} publishedDate={frontmatter.date} tags={frontmatter.tags} lang={lang} dir={dir} activePage="writing" type="article" unlisted={frontmatter.unlisted}>
   <article class={[dir === 'rtl' ? 'rtl' : '', frontmatter.hero ? 'product' : ''].join(' ').trim() || undefined}>
     {frontmatter.hero ? (
     <header class="product-hero fade-in">

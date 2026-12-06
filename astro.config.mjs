@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 
@@ -20,12 +21,32 @@ function rehypeLazyImages() {
   };
 }
 
+/** @type {URL} */
+let buildDirectory;
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.omid-saadat.com',
   compressHTML: true,
   redirects: { '/resume': '/career' },
-  integrations: [svelte(), sitemap()],
+  integrations: [
+    svelte(),
+    {
+      name: 'sitemap-build-directory',
+      hooks: {
+        'astro:build:done': ({ dir }) => { buildDirectory = dir; },
+      },
+    },
+    sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        if (!pathname.startsWith('/writing/')) return true;
+        const html = readFileSync(new URL(`.${pathname.replace(/\/?$/, '/')}index.html`, buildDirectory), 'utf8');
+        // Use the rendered page so the filter follows the collection's actual slugs.
+        return !/<html\b[^>]*\bdata-pagefind-ignore="all"/.test(html);
+      },
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: 'github-dark',

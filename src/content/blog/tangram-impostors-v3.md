@@ -31,7 +31,7 @@ Spin the tree above, toggle **Wire** to inspect the free-vertex mesh, or switch 
 
 <video class="tangram-video-wide" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/img/blog/tangram-impostors-v3/video-poster.jpg" aria-label="23-second visual comparison between Tangram 6+1 v1 and v3"><source src="/assets/video/blog/tangram-v3-vs-v1.mp4" type="video/mp4" /></video>
 
-_23-second side-by-side reel comparing v1 horizontal bands against v3 free-vertex cutouts across all three species, including the 85° conifer view and real mobile output._
+_23-second side-by-side reel showing the Broadleaf shear, a sweep across all three species, and the 85° overhead Conifer shear._
 
 ## Freeing the triangles from horizontal bands:
 
@@ -60,10 +60,10 @@ _All three test species in v3: Broadleaf, Conifer, and Windswept wrapped in adap
 
 ## Closing the 85° overhead conifer gap:
 
-In v1, looking almost straight down (`85°`) at a Conifer was the one honest exception where Star 16 covered less area. Viewed from overhead, a pine silhouette turns roughly circular; v1's three horizontal bands shaded `44.7%` of the card at `85°` (and v1's elevation curve peaked even higher at `80°` with `52.5%`).
+In v1, looking almost straight down at a Conifer was the one exception where Star 16 covered less area. At `85°`, the silhouette turns roughly circular. In the view below, v1's horizontal-band family collapses to one wide band made of two triangles, while v3 follows the canopy with four free-vertex triangles. V1's mean shaded area peaked at `52.5%` at `80°`.
 
-![Camera-matched Conifer at 85 degrees overhead comparing v1 horizontal bands at 44.7% shaded area against v3 free-vertex hull at 31.3%](/assets/img/blog/tangram-impostors-v3/conifer-85-v1-vs-v3.jpg)
-_Conifer at 85° overhead (19.1% tree fill): v1 horizontal bands shaded 44.7% of the card; v3 drops to 31.3%._
+![Conifer at 85 degrees from the same camera angle. V1 shades 44.0% with one band and v3 shades 32.6% with four triangles.](/assets/img/blog/tangram-impostors-v3/conifer-85-v1-vs-v3.jpg)
+_At 85°, shaded area averaged across 48 far-tier azimuths drops from 44.7% in v1 to 31.3% in v3. In the single pose shown, v1 shades 44.0% with one wide band (two triangles), and v3 shades 32.6% with four triangles._
 
 With free vertices, up to 8 boundary points approximate a round overhead canopy directly instead of boxing it into horizontal slabs. On the 48-azimuth far-tier Conifer mean at `85°` (`19.1%` tree fill), v3 drops shaded card area from **`44.7%` down to `31.3%`**, beating Star 16 (`38.3%`) as well and eliminating the overhead crossover completely.
 
@@ -77,6 +77,7 @@ The atlas layout stays the same `8×8` hemi-octahedral grid (`64` tiles at `256 
 Each baked Tangram v3 row fits in **`20` bytes** on disk: `16` bytes for up to `8` quantized `(x, y)` vertices in `[-0.25, 1.25]` plus one 32-bit little-endian ear-tree word (`triCount - 3` in bits `0..1` and up to five 6-bit parent-edge pairs in bits `2..31`). A sentinel word of `0xFFFFFFFF` marks an uncertified row and falls back to the 2-triangle card. Far1 stays an `8`-byte row (`896` rows in the comparison table).
 
 ![Tangram 6+1 v3 lookup-table layout showing 20 packed bytes per row, 6 RGBA16UI GPU texels, and the 8-byte Far1 row](/assets/img/blog/tangram-impostors-v3/lut-layout.svg)
+
 _Packed 20-byte Tangram v3 row, its 6 × RGBA16UI GPU upload layout (1 texel per triangle), and the 8-byte Far1 row._
 
 At startup, the engine validates both coarse and fine atlas certificates against the live atlas bytes, then expands each valid `20`-byte row into **`6 × RGBA16UI`** texels (`(v0, v1, v2, count | (mask << 3))`). That layout keeps the vertex shader branch-light and cheap: each vertex runs **one `texelFetch`** for its triangle index, unpacks all three corners to compute miter normals, and expands only outer silhouette edges by the runtime MSAA guard while shared internal seams keep just a `1/1024` overlap.
@@ -85,11 +86,11 @@ At startup, the engine validates both coarse and fine atlas certificates against
 
 Hardware GPUs do not all rasterize tiny foliage triangles identically along pixel centers. When an engine bakes an octahedral atlas on the GPU at load time, slight driver differences between desktop D3D11 and mobile tile-based GPUs can shift edge alpha by a pixel and trigger certificate fallbacks.
 
-In v3, `src/core/atlas-raster.ts` rasterizes the 64-view atlas deterministically on the CPU with the same 4-ring edge bleed. Every GPU receives the exact same atlas bytes, clears the exact same certificates, and draws byte-for-byte identical cutouts.
+In v3, `src/core/atlas-raster.ts` rasterizes the 64-view atlas on the CPU with the same four rings of edge bleed. The CPU-generated atlas and baked cutout lookup table (LUT) are byte-for-byte identical across renderers. In live shaded views, GPU drivers and rasterizers can still differ slightly at edge pixels.
 
-<img src="/assets/img/blog/tangram-impostors-v3/phone-windswept.png" alt="Real phone capture of Tangram 6+1 v3 running Windswept at 32% shaded area on a 14% tree silhouette" width="1170" height="2532" loading="lazy" style="display: block; max-width: min(320px, 100%); margin: 24px auto;" />
+<img src="/assets/img/blog/tangram-impostors-v3/phone-windswept.png" alt="Windswept in Tangram 6+1 v3 at 32% shaded area on a 14% tree silhouette, captured in a mobile viewport in desktop Chrome" width="1170" height="2532" loading="lazy" style="display: block; max-width: min(320px, 100%); margin: 24px auto;" />
 
-_Real phone capture of Windswept in v3: Tangram shades 32% of the card on a 14% tree silhouette (vs 44% for Star 16), matching desktop cutouts pixel for pixel._
+_Windswept in desktop Chrome at a 390×844 mobile viewport, rendered with SwiftShader software WebGL2. Tangram shades 32% of the card on a 14% tree silhouette, compared with 44% for Star 16._
 
 ## 50,000-tree Radeon GPU timings (v3 build):
 

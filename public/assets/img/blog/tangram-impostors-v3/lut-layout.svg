@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 292" width="540" height="292" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 292" role="img" aria-labelledby="title desc">
   <title id="title">Tangram 6+1 v3 · lookup-table row layout</title>
   <desc id="desc">Each Tangram v3 row packs up to eight vertices into four 4-byte words plus a fifth 32-bit little-endian ear-tree word (20 bytes total): bits 0..1 store a 2-bit triCount - 3 field (0..3 for 3–6 triangles) followed by five 6-bit ear parent pairs in bits 2..31, and 0xFFFFFFFF falls back to the 2-triangle card. Each Far1 row packs three triangle vertices and a validity flag into 8 bytes (z = 0 falls back to a card). On GPU upload, each Tangram row unpacks to six RGBA16UI texels (v0, v1, v2, count | (mask &lt;&lt; 3)), one texel per triangle.</desc>
   <rect width="540" height="292" rx="8" fill="#161618"/>
