@@ -25,7 +25,7 @@ image: "/assets/img/blog/tangram-impostors-v3/cover.jpg"
 
 In the [previous v1 write-up](/writing/tangram-impostors/), **Tangram 6+1** trimmed octahedral tree impostors using 1 to 3 stacked horizontal trapezoids (`2` to `6` active triangles) plus a 1-triangle **Far1** LOD below `18 px`. That beat a 16-triangle star fan on average across all three test trees, but locking every cut to horizontal bands left pockets of sky around leaning limbs and lost to Star 16 when looking straight down at a round conifer crown.
 
-**Tangram 6+1 v3** removes the horizontal band constraint while keeping the exact same ceiling of at most 6 triangles. Each lookup row now stores an adaptive `3` to `6` triangle simple polygon (`5` to `8` free vertices, ear-triangulated with every corner at least `18°`), packs into `20 B/row` (`6 × RGBA16UI` on the GPU, `1` texel per triangle), and bakes from a deterministic CPU atlas rasterizer so desktop and mobile GPUs match byte for byte.
+**Tangram 6+1 v3** removes the horizontal band constraint while keeping the exact same ceiling of at most 6 triangles. Each lookup row now stores an adaptive `3` to `6` triangle simple polygon (`5` to `8` free vertices, ear-triangulated with every corner at least `18°`) and packs into `20 B/row` (`6 × RGBA16UI` on the GPU, `1` texel per triangle). The CPU-generated atlas and baked cutout lookup table are byte-for-byte identical across desktop and mobile.
 
 Spin the tree above, toggle **Wire** to inspect the free-vertex mesh, or switch between Broadleaf, Conifer, and Windswept. To benchmark your own GPU, open the <a href="/demos/tangram-impostors-v3/?lang=en&amp;theme=dark#forest" data-astro-reload>50k Forest view</a>.
 
