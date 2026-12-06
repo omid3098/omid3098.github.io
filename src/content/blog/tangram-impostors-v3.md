@@ -31,7 +31,7 @@ Spin the tree above, toggle **Wire** to inspect the free-vertex mesh, or switch 
 
 <video class="tangram-video-wide" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/img/blog/tangram-impostors-v3/video-poster.jpg" aria-label="23-second visual comparison between Tangram 6+1 v1 and v3"><source src="/assets/video/blog/tangram-v3-vs-v1.mp4" type="video/mp4" /></video>
 
-_23-second comparison reel: Broadleaf shear at 51°, all three species at 51° alongside upper-hemisphere means (empty sky and total shaded card), and the 85° overhead Conifer shear._
+_23-second comparison reel: Broadleaf shear at 51°, all three species at 51° alongside upper-hemisphere means (empty sky and total shaded card), and the 85° overhead Conifer shear. In the pictured 51° views, Broadleaf, Conifer, and Windswept cut empty sky by 33%, 35%, and 39% (17%, 19%, and 25% of total shaded card)._
 
 ## Freeing the triangles from horizontal bands:
 
