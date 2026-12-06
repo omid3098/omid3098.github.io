@@ -31,22 +31,22 @@ Spin the tree above, toggle **Wire** to inspect the free-vertex mesh, or switch 
 
 <video class="tangram-video-wide" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/img/blog/tangram-impostors-v3/video-poster.jpg" aria-label="23-second visual comparison between Tangram 6+1 v1 and v3"><source src="/assets/video/blog/tangram-v3-vs-v1.mp4" type="video/mp4" /></video>
 
-_23-second side-by-side reel showing the Broadleaf shear, a sweep across all three species, and the 85° overhead Conifer shear._
+_23-second comparison reel: Broadleaf shear at 51°, all three species at 51° alongside upper-hemisphere means (empty sky and total shaded card), and the 85° overhead Conifer shear._
 
 ## Freeing the triangles from horizontal bands:
 
 Horizontal trapezoids work well on a symmetric upright trunk, but trees bend, flare, and overhang. Whenever a branch sticks out on one side, a horizontal band has to stay wide all the way across that height slice, shading empty sky on the opposite side.
 
 ![Camera-matched Broadleaf comparison showing v1 horizontal trapezoid bands beside the tighter v3 6-triangle free-vertex cutout](/assets/img/blog/tangram-impostors-v3/broadleaf-v1-vs-v3.jpg)
-_Camera-matched Broadleaf view: v1 horizontal trapezoids (left) versus v3 free-vertex triangles (right)._
+_Camera-matched 18° Broadleaf view: v1 horizontal trapezoids (left) versus v3 free-vertex triangles (right)._
 
-Letting the `5` to `8` hull vertices move freely lets a single slanted edge trace the trunk base, tuck under lower boughs, and wrap the crown tightly. Averaged across far-tier upper-hemisphere views (before runtime MSAA padding), v3 cuts **38%**, **32%**, and **42%** of the remaining empty sky that v1 still shaded, while holding `0 px` clipped across tested `4× MSAA` views:
+Letting the `5` to `8` hull vertices move freely lets a single slanted edge trace the trunk base, tuck under lower boughs, and wrap the crown tightly. Averaged across far-tier upper-hemisphere views (before runtime MSAA padding), v3 cuts total shaded card area by **18%**, **17%**, and **26%** for Broadleaf, Conifer, and Windswept, respectively. It cuts the empty sky still shaded by v1 by **38%**, **32%**, and **42%** in the same order. Across tested `4× MSAA` views, v3 clips `0 px` of foliage.
 
-| Species | Tree fill | v1 shaded | v3 shaded | Empty sky cut |
-|---|---:|---:|---:|---:|
-| Broadleaf | 28.5% | 54.0% | 44.4% | -38% |
-| Conifer | 20.0% | 43.1% | 35.7% | -32% |
-| Windswept | 13.8% | 34.7% | 25.9% | -42% |
+| Species | Tree fill | v1 shaded | v3 shaded | Card cut | Empty sky cut |
+|---|---:|---:|---:|---:|---:|
+| Broadleaf | 28.5% | 54.0% | 44.4% | -18% | -38% |
+| Conifer | 20.0% | 43.1% | 35.7% | -17% | -32% |
+| Windswept | 13.8% | 34.7% | 25.9% | -26% | -42% |
 
 Every baked triangle is also held to a `>= 18°` minimum corner angle (`0` slivers across all three species). That angle floor keeps runtime MSAA miter offsets bounded and avoids long skinny triangles that waste 2×2 pixel helper quads on modern GPUs.
 
