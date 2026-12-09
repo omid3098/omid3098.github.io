@@ -3,20 +3,25 @@
   let query = $state('');
   let results = $state([]);
   let activeIndex = $state(0);
-  let pagefind = $state(null);
+  const indexes = new Map();
   let inputEl = $state(null);
   let modalEl = $state(null);
   let searching = $state(false);
 
-  async function loadPagefind() {
-    if (pagefind) return;
-    try {
-      const url = '/pagefind/pagefind.js';
-      pagefind = await import(/* @vite-ignore */ url);
-      await pagefind.init();
-    } catch (e) {
-      // Pagefind not available (dev mode)
+  function loadPagefind(language) {
+    if (!indexes.has(language)) {
+      // Pagefind selects its language once per module instance.
+      const url = `/pagefind/pagefind.js?lang=${language}`;
+      const index = import(/* @vite-ignore */ url).then(async (pagefind) => {
+        await pagefind.options({ language });
+        return pagefind;
+      }).catch((error) => {
+        indexes.delete(language);
+        throw error;
+      });
+      indexes.set(language, index);
     }
+    return indexes.get(language);
   }
 
   function openSearch() {
@@ -25,11 +30,11 @@
     results = [];
     activeIndex = 0;
     searching = false;
-    loadPagefind();
     setTimeout(() => inputEl?.focus(), 10);
   }
 
   function closeSearch() {
+    clearTimeout(debounceTimer);
     open = false;
     query = '';
     results = [];
@@ -78,7 +83,8 @@
   let debounceTimer;
   async function onInput() {
     clearTimeout(debounceTimer);
-    if (!query.trim()) {
+    const term = query.trim();
+    if (!term) {
       results = [];
       activeIndex = 0;
       searching = false;
@@ -86,16 +92,28 @@
     }
     searching = true;
     debounceTimer = setTimeout(async () => {
-      if (!pagefind) { searching = false; return; }
-      const search = await pagefind.search(query);
-      const loaded = await Promise.all(search.results.slice(0, 8).map(r => r.data()));
-      results = loaded.map(r => ({
-        title: r.meta?.title || 'Untitled',
-        excerpt: r.excerpt,
-        url: r.url,
-      }));
-      activeIndex = 0;
-      searching = false;
+      try {
+        const language = /\p{Script=Arabic}/u.test(term) ? 'fa' : (document.documentElement.lang || 'en');
+        const index = await loadPagefind(language);
+        let hits = (await index.search(term)).results;
+        if (!hits.length) {
+          const other = await loadPagefind(language === 'fa' ? 'en' : 'fa');
+          hits = (await other.search(term)).results;
+        }
+        const loaded = await Promise.all(hits.slice(0, 8).map(r => r.data()));
+        if (!open || query.trim() !== term) return;
+        results = loaded.map(r => ({
+          title: r.meta?.title || 'Untitled',
+          excerpt: r.excerpt,
+          url: r.url,
+        }));
+        activeIndex = 0;
+      } catch {
+        // The development server has no built search index.
+        if (query.trim() === term) results = [];
+      } finally {
+        if (query.trim() === term) searching = false;
+      }
     }, 150);
   }
 
@@ -155,7 +173,7 @@
             </a>
           {/each}
         </div>
-      {:else if query.trim() && pagefind}
+      {:else if query.trim()}
         <div class="search-empty">No results for "{query}"</div>
       {/if}
     </div>

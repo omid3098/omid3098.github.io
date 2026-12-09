@@ -1,6 +1,7 @@
 ---
 title: "توی اشتراک Google AI Ultra واقعاً چی هست؟"
 date: 2026-11-22
+updatedDate: 2026-12-09
 tags: [ai, google, cloud, tools]
 description: "گوگل خیلی خوب توضیح نداده توی اشتراک Google AI Ultra واقعاً چی هست. اینجا لیست کردم چی به خانواده می‌رسه، چه چیزهایی برای برنامه‌نویس‌ها داره و روزای اول باید حواستون به چی باشه."
 lang: fa
@@ -38,9 +39,7 @@ _تصویر [معرفی اولیهٔ AI Ultra توسط گوگل](https://blog.go
 
 یه سری از امکانات فقط روی اکانت اصلی می‌مونه و به بقیهٔ خانواده نمی‌رسه. اگه از Google Store وسیله‌ای بخرین ۱۰ درصدش به‌عنوان کردیت خرید برمی‌گرده، و سرویس Google Home Premium هم هست که اگه دوربین یا زنگ هوشمند گوگل توی خونه دارین امکانات هوش مصنوعی و آرشیو ویدیوهاش رو باز می‌کنه.
 
-بعد می‌رسیم به [Google Developer Program](https://developers.google.com/program/my-benefits) که من اصلاً خبر نداشتم چی توشه تا وقتی مسعود زیر توییت صبحم ریپلای زد و دربارهٔ کردیت Google Cloud گفت. همون یه ریپلای باعث شد برم دقیق‌تر بگردم ببینم دیگه چی توی این پکیج هست:
-
-<blockquote class="twitter-tweet" align="center" data-conversation="none" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">یه ویژگی خیلی مهمش رو ننوشتی<br>حساب اولترا مبلغ 40 دلار هر ماه حساب Google Cloud رو شارژ میکنه که میتونی باهاش از تمام امکانات سرویس‌های ابری گوگل (حتی Gemini API) استفاده کنی<br>برای حساب پرو ۱۰ دلار در ماه میده <br>نکته: اینها رو باید دستی توی ai studio هر ماه فعال کنی</p>&mdash; Masoud (@masouwed) <a href="https://x.com/masouwed/status/2124132960135766215?ref_src=twsrc%5Etfw">November 21, 2026</a></blockquote>
+مسعود بهم گفت که [Google Developer Program](https://developers.google.com/program/my-benefits) هر ماه برای Google Cloud کردیت می‌ده. برای Gemini API هم می‌شه ازش استفاده کرد. موقع فعال‌کردن کردیت توی AI Studio می‌تونین انتخاب کنین که کردیت ماه‌های بعد خودکار به همون حساب اضافه بشه.
 
 ![بلند کردن لایهٔ رویی جعبه و نمایان شدن طبقهٔ پایین با کارت گرافیک، کارت‌های اعتباری و سرور](/assets/img/blog/google-ai-ultra/reveal.png)
 _زیر لایهٔ رویی: کردیت‌ها و ابزارهای برنامه‌نویسی._

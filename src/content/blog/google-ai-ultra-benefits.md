@@ -1,6 +1,7 @@
 ---
 title: "What's Actually Inside Google AI Ultra?"
 date: 2026-11-22
+updatedDate: 2026-12-09
 tags: [ai, google, cloud, tools]
 description: "I switched to Google AI Ultra (30 TB) two days ago and found a lot of benefits Google barely explains. Here is what is inside, what your family gets, and three traps on day one."
 translation: google-ai-ultra-benefits-fa
@@ -36,11 +37,7 @@ _Artwork from [Google’s AI Ultra launch announcement](https://blog.google/prod
 
 Some benefits only work for the account that pays for the plan and don't go to the family. You get 10% back as Google Store credit when you buy something from Google's store. You also get Google Home Premium, which gives you AI features and video history if you have Google cameras or doorbells at home.
 
-Then there is the [Google Developer Program](https://developers.google.com/program/my-benefits). I didn't know about this part until Masoud replied under my tweet and mentioned the monthly Google Cloud credit. That reply made me go look deeper to see what else is in this package:
-
-<blockquote class="twitter-tweet" align="center" data-conversation="none" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">یه ویژگی خیلی مهمش رو ننوشتی<br>حساب اولترا مبلغ 40 دلار هر ماه حساب Google Cloud رو شارژ میکنه که میتونی باهاش از تمام امکانات سرویس‌های ابری گوگل (حتی Gemini API) استفاده کنی<br>برای حساب پرو ۱۰ دلار در ماه میده <br>نکته: اینها رو باید دستی توی ai studio هر ماه فعال کنی</p>&mdash; Masoud (@masouwed) <a href="https://x.com/masouwed/status/2124132960135766215?ref_src=twsrc%5Etfw">November 21, 2026</a></blockquote>
-
-_In Persian, Masoud said Ultra gives you monthly Google Cloud credit that also works for the Gemini API, and you have to claim it manually._
+Masoud tipped me off about the monthly Google Cloud credit in the [Google Developer Program](https://developers.google.com/program/my-benefits). It works for the Gemini API too. When you claim it in AI Studio, you can choose to have future monthly credits applied to the same billing account automatically.
 
 ![Hands lifting the white top tray to reveal the black developer layer underneath with a GPU, gold cards and a server](/assets/img/blog/google-ai-ultra/reveal.png)
 _Under the top tray: the developer tools and credits._

@@ -1405,6 +1405,16 @@ body.xu-orbiting * {
   font-size: 12px;
   pointer-events: none;
   transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 2;
+}
+
+.xu-tile:has([src$="/turret.glb"] + .xu-tile-status:not(.hidden))::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 24px;
+  z-index: 1;
+  background: #232328 url("/assets/img/blog/xumesh/compare-turret-after.jpg") center / contain no-repeat;
+  pointer-events: none;
 }
 
 .xu-tile-status.hidden {
@@ -1825,6 +1835,7 @@ body.xu-orbiting * {
 
 /* Five nav links don't fit beside the name on narrow phones: give them their own row */
 @media (max-width: 560px) {
+  .content-item .item-title { white-space: normal; overflow-wrap: anywhere; }
   .sidebar { flex-wrap: wrap; row-gap: 0.5rem; }
   .sidebar-nav { width: 100%; margin-inline-start: 0; justify-content: space-between; }
   .sidebar-nav a, .sidebar-nav a:hover { padding: 0.35rem 0.4rem; }
