@@ -11,6 +11,8 @@ export interface ContentItem {
   order: number;
   date: Date;
   href: string;
+  slug: string;
+  featuredPin?: number;
 }
 
 const imageImports = import.meta.glob<{ default: ImageMetadata }>(
@@ -28,7 +30,7 @@ export async function resolveImage(imagePath: string, width = 800) {
 }
 
 export function isListedPost({ data }: CollectionEntry<'blog'>) {
-  return !data.draft && !data.unlisted && !(data.translation && data.lang !== 'en');
+  return !data.draft && !data.unlisted && !data.noindex && !(data.translation && data.lang !== 'en');
 }
 
 export async function getSortedPosts(): Promise<ContentItem[]> {
@@ -43,9 +45,15 @@ export async function getSortedPosts(): Promise<ContentItem[]> {
       image: post.data.image || '',
       order: post.data.order || 0,
       date: post.data.date,
-      href: `/writing/${post.id}${post.id === 'tangram-impostors-v3' ? '/' : ''}`,
+      href: `/writing/${post.id}/`,
+      slug: post.id,
+      featuredPin: post.data.featuredPin,
     }))
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
+    .sort((a, b) => {
+      const aPin = a.featuredPin ?? Infinity;
+      const bPin = b.featuredPin ?? Infinity;
+      return aPin === bPin ? b.date.getTime() - a.date.getTime() : aPin - bPin;
+    });
 
   return Promise.all(
     sortedItems.map(async (item) => ({

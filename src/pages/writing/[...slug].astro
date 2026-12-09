@@ -4,16 +4,29 @@ import Post from '../../layouts/Post.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map(post => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const indexable = new Map(posts.filter(({ data }) => !data.unlisted && !data.noindex).map(post => [post.id, post]));
+
+  return posts.map(post => {
+    const counterpart = indexable.get(post.data.translation ?? '');
+    const hasAlternate = indexable.has(post.id)
+      && counterpart?.data.translation === post.id
+      && counterpart.data.lang !== post.data.lang;
+
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        translationUrl: hasAlternate ? `/writing/${counterpart.id}/` : undefined,
+        translationLang: hasAlternate ? counterpart.data.lang : undefined,
+      },
+    };
+  });
 }
 
-const { post } = Astro.props;
+const { post, translationUrl, translationLang } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Post frontmatter={post.data} slug={post.id}>
+<Post frontmatter={post.data} slug={post.id} {translationUrl} {translationLang}>
   <Content />
 </Post>

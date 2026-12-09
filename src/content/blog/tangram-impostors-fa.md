@@ -1,5 +1,6 @@
 ---
 unlisted: true
+noindex: true
 title: "Tangram 6+1 - برش دقیق‌تر ایمپاستر هشت‌وجهی با ۲ تا ۶ مثلث"
 date: 2026-12-04
 tags: [rendering, shaders, impostors, webgl, graphics, technical-artist]

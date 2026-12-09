@@ -7,6 +7,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).optional().default([]),
     description: z.string().optional(),
     image: z.string().optional(),
@@ -14,10 +15,13 @@ const blog = defineCollection({
     dir: z.enum(['ltr', 'rtl']).optional().default('ltr'),
     draft: z.boolean().optional().default(false),
     unlisted: z.boolean().optional().default(false),
+    noindex: z.boolean().optional().default(false),
     mermaid: z.boolean().optional().default(false),
     order: z.number().optional().default(0),
     wide: z.boolean().optional().default(false),
     meta: z.string().optional(),
+    featuredPin: z.number().optional(),
+    repoUrl: z.string().url().optional(),
     // Slug of the same post in the other language. Only the English one of the pair is listed.
     translation: z.string().optional(),
     // A project post opens like the project's own home page: icon, tagline, links and its opening film.

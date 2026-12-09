@@ -1,5 +1,6 @@
 ---
 title: Hello
+noindex: true
 date: 2012-05-04
 tags: [intro]
 description: "The very first post on this site."

@@ -1,5 +1,6 @@
 ---
 title: AI Explained Simply - 01
+noindex: true
 date: 2026-06-01
 tags: [ai, blog]
 description: "A short, simple explanation of AI, LLMs, model types, and the tools that connect to them."

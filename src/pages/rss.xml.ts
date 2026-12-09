@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'Omid Saadat',
-    description: 'Creative Technologist. Tool builder. Simplifier of complicated things.',
+    description: 'Omid Saadat writes about real-time 3D, graphics pipelines, and verifiable AI systems.',
     site: context.site!,
     items: sorted.map((post) => ({
       title: post.data.title,
