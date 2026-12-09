@@ -14,12 +14,6 @@ It hasn't even been two days yet, so this is not a review of the models. I'll wr
 ![Google AI Ultra box lid next to the open top tray holding everyday perks](/assets/img/blog/google-ai-ultra/cover.png)
 _The top layer: the things most people already know about._
 
-Yesterday morning I tweeted a short list of the things I noticed first:
-
-<blockquote class="twitter-tweet" align="center" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">نتونستم مقاومت کنم! اشتراک کلاد رو کنسل کردم که یک ماه Gemini ultra رو بعنوان پروایدر اصلیم تست کنم.<br>مزایا تا اینجا:<br>- اشتراک یوتوب فمیلی<br>- اشتراک مدل‌های AI شامل ویدیوساز و بقیه با فمیلی (بین همه تقسیم میشه)<br>- فضای گوگل درایو با فمیلی (بین همه تقسیم میشه)<br>- گوگل هوم پریمیوم… <a href="https://t.co/81QMIUEQyE">https://t.co/81QMIUEQyE</a></p>&mdash; OMID 🍋 (@QDC98) <a href="https://x.com/QDC98/status/2124071688438452420?ref_src=twsrc%5Etfw">November 21, 2026</a></blockquote>
-
-_My morning tweet in Persian listing YouTube Family, shared AI models and video credits, Drive storage and Google Home Premium._
-
 ## What the whole family gets:
 
 You can share this plan with up to 5 other people in a Google Family group. Everyone gets these (see [Google One benefits](https://one.google.com/benefits)):
@@ -33,6 +27,10 @@ You can share this plan with up to 5 other people in a Google Family group. Ever
 | [Google Flow](https://flow.google) | Video, image and music generation with 25,000 credits a month | Shared credits |
 
 About the 30 TB storage: it is shared across everyone, though I wouldn't recommend getting locked into a cloud storage service like this.
+
+<img src="/assets/img/blog/google-ai-ultra/google-launch.webp" alt="Google's original AI Ultra announcement artwork, featuring the Gemini app and Flow." width="900" height="507" loading="lazy">
+
+_Artwork from [Google’s AI Ultra launch announcement](https://blog.google/products-and-platforms/products/google-one/google-ai-ultra/) (May 2025)._
 
 ## What stays only for you:
 
@@ -65,15 +63,15 @@ Next to these, there are a few smaller things like Firebase Studio cloud workspa
 
 Earlier when I subscribed to Grok Bot, they automatically canceled my old X Premium plan and refunded the rest of it.
 
-<blockquote class="twitter-tweet" align="center" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">اشتراک grokbot‌ رو هم گرفتم 😶‍🌫️. ماه آینده یکی از سرویس‌های فعلی باید حذف بشه. جالب بود که خودشون اشتراک پریمیوم X رو ریفاند کردن و اشتراکم رو بردن روی SpaceX. یعنی تقریباً نصف هزینهٔ اصلی سرویس شارژ شدم.</p>&mdash; OMID 🍋 (@QDC98) <a href="https://x.com/QDC98/status/2114359460475088995?ref_src=twsrc%5Etfw">October 25, 2026</a></blockquote>
-
-_When I got Grok Bot, X refunded my old Premium subscription automatically._
-
 Google didn't do that. Upgrading to Ultra replaced my old Google AI plan, but my separate YouTube Family subscription stayed active. If you already have one, cancel it by hand on day one so you don't pay twice.
 
 ### 2. Don't put the $100 credit on the wrong billing account
 
 Once you activate this credit on a Google Cloud billing account, it gets locked there and you can't move it. If you still have an old billing account on your profile with another country or currency, make a new billing account first before activating the credit. Also, to start using the API, Google asks for a small prepaid deposit (about €5 in Germany), and after that it spends your monthly credits first.
+
+<img src="/assets/img/blog/google-ai-ultra/google-ai-studio-credit.webp" alt="Example of the Google AI Studio dialog for redeeming Cloud credits." width="1200" height="743" loading="lazy">
+
+_Redemption example from [Google’s AI Studio announcement](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)._
 
 ### 3. Things we still don't have in Europe
 
@@ -87,4 +85,4 @@ For me it made sense because it replaced Claude, YouTube Family and my old Googl
 
 I'll also keep an eye on my usage for a while. If that $100 monthly API credit can handle the bots I currently keep a Codex subscription for, I'll probably cancel Codex too.
 
-After one or two weeks of real use, I'll write about the model quality and usage limits. If there is another useful perk in this plan that I missed, let me know on [X](https://x.com/QDC98).
+After one or two weeks of real use, I'll write about the model quality and usage limits.
