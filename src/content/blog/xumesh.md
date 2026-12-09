@@ -52,4 +52,4 @@ Every model on this page is a single ready-to-use `.glb` file with 2K textures, 
 | On Cloudtilt Sneaker | ~40,000 | 8.0 MB |
 | Winter Glove | ~40,000 | 14.0 MB |
 
-XuMesh v1 is a private project for now, so the source code is not public. The live 3D previews here and on the [Showreel](/showreel) run directly on the exported models with [Xurender](https://xurender.com).
+XuMesh v1 is a private project for now, so the source code is not public. The live 3D previews here and on the [Showreel](/showreel/) run directly on the exported models with [Xurender](https://xurender.com).
