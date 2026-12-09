@@ -1,5 +1,6 @@
 ---
 title: AI Explained Simply - 02
+noindex: true
 date: 2026-06-02
 tags: [ai, blog]
 description: "A simple explanation of why AI chatbots forget, how chat history works, and what context length means."

@@ -7,6 +7,8 @@ translation: agent-prompt-injection-fa
 image: "/assets/img/blog/agent-prompt-injection/cover-en.png"
 ---
 
+An AI agent can take orders from the project you ask it to review.
+
 ## What happened:
 
 <blockquote class="twitter-tweet" align="center" data-dnt="true" data-theme="dark"><p lang="fa" dir="rtl">نمیدونم پروژه ای که گفته بودم بررسی کنه چیزی توی کداش داشت<br>یهویی مدلش مسلمون شد</p>&mdash; Rasoul Mousavian (@seramo_ir) <a href="https://x.com/seramo_ir/status/2120882134571270207?ref_src=twsrc%5Etfw">November 12, 2026</a></blockquote>

@@ -1,5 +1,6 @@
 ---
 title: Simple TimeCapsule Email
+noindex: true
 date: 2024-08-14
 tags: [idea, timecapsule, email, creative, life]
 mermaid: true

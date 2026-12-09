@@ -3,6 +3,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Search from '../components/Search.svelte';
 import ShaderBg from '../components/ShaderBg.svelte';
 import { ClientRouter } from 'astro:transitions';
+import { canonicalHref, languageAlternates, pageJsonLd, type ContentLanguage, type PageKind } from '../lib/seo';
 import '../styles/global.css';
 
 interface Props {
@@ -16,6 +17,14 @@ interface Props {
   tags?: string[];
   type?: 'website' | 'article';
   unlisted?: boolean;
+  rawTitle?: boolean;
+  noindex?: boolean;
+  omitCanonical?: boolean;
+  translationUrl?: string;
+  translationLang?: ContentLanguage;
+  updatedDate?: Date;
+  pageKind?: PageKind;
+  repoUrl?: string;
 }
 
 const {
@@ -27,55 +36,58 @@ const {
   image,
   publishedDate,
   tags,
-  type = 'website',
+  pageKind,
+  type = pageKind === 'article' ? 'article' : 'website',
   unlisted,
+  rawTitle,
+  noindex,
+  omitCanonical,
+  translationUrl,
+  translationLang,
+  updatedDate,
+  repoUrl,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://www.omid-saadat.com';
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImage = image ? `${siteUrl}${image}` : `${siteUrl}/assets/img/profile-picture.png`;
-const pageTitle = title === 'Omid Saadat' ? title : `${title} — Omid Saadat`;
-
-const jsonLd = type === 'article'
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: title,
-      description,
-      image: ogImage,
-      author: { '@type': 'Person', name: 'Omid Saadat', url: siteUrl },
-      ...(publishedDate && { datePublished: publishedDate.toISOString() }),
-      url: canonicalUrl,
-    }
-  : {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Omid Saadat',
-      description,
-      url: siteUrl,
-      author: { '@type': 'Person', name: 'Omid Saadat', url: siteUrl },
-    };
+const site = Astro.site ?? new URL('https://www.omid-saadat.com');
+const canonicalUrl = canonicalHref(Astro.url.pathname, site);
+const ogImage = new URL(image || '/assets/img/profile-picture.png', site).href;
+const pageTitle = rawTitle || title === 'Omid Saadat' ? title : `${title} — Omid Saadat`;
+const alternates = noindex || unlisted || omitCanonical
+  ? []
+  : languageAlternates(canonicalUrl, lang, site, translationUrl, translationLang);
+const jsonLd = pageJsonLd({
+  site, canonical: canonicalUrl, pageKind: pageKind ?? (type === 'article' ? 'article' : undefined),
+  title, description, lang, image: ogImage,
+  publishedDate, updatedDate, repoUrl,
+});
 ---
 
 <!DOCTYPE html>
-<html lang={lang} dir={dir} data-pagefind-ignore={unlisted ? "all" : undefined}>
+<html lang={lang} dir={dir} data-pagefind-ignore={noindex || unlisted ? "all" : undefined}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <meta name="theme-color" content="#1b1b1e" />
-  <link rel="canonical" href={canonicalUrl} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
+  {alternates.map(alternate => (
+    <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
+  ))}
 
   <!-- Open Graph -->
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
-  <meta property="og:url" content={canonicalUrl} />
+  {!omitCanonical && <meta property="og:url" content={canonicalUrl} />}
   <meta property="og:image" content={ogImage} />
   <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
   {type === 'article' && publishedDate && (
     <meta property="article:published_time" content={publishedDate.toISOString()} />
+  )}
+  {type === 'article' && updatedDate && (
+    <meta property="article:modified_time" content={updatedDate.toISOString()} />
   )}
   {type === 'article' && tags && tags.map(tag => (
     <meta property="article:tag" content={tag} />
@@ -88,10 +100,10 @@ const jsonLd = type === 'article'
   <meta name="twitter:image" content={ogImage} />
 
   <!-- RSS -->
-  <link rel="alternate" type="application/rss+xml" title="Omid Saadat" href={`${siteUrl}/rss.xml`} />
+  <link rel="alternate" type="application/rss+xml" title="Omid Saadat" href={new URL('/rss.xml', site).href} />
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={jsonLd} />
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicons/favicon-32x32.png" />
@@ -115,7 +127,7 @@ const jsonLd = type === 'article'
         <div class="footer-links">
           <a href="https://github.com/omid3098" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/omidsaadat" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="/career">Career</a>
+          <a href="/career/">Career</a>
           <a href="mailto:info@omid-saadat.com">Say hello</a>
         </div>
       </footer>

@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-posts.mjs && astro build && npx pagefind --site dist",
+    "build": "node scripts/check-posts.mjs && astro build && npx pagefind --site dist && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
