@@ -3,6 +3,7 @@ title: Every Team Needs a Simple Shell on Top of Tools Like Claude Code
 date: 2026-11-17
 tags: [ai, agents, teams]
 description: "Companies should take the complexity of tools like Claude Code off their employees and give each team a simple dashboard on top of them."
+featuredPin: 4
 translation: agent-shells-fa
 image: "/assets/img/blog/agent-shells/en-work.png"
 ---

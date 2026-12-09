@@ -4,6 +4,7 @@ date: 2026-11-28
 tags: [3d, project, ai, gltf, webgl, technical-artist]
 description: "Turn one photo into a clean, lightweight 3D model ready for the web or games. Spin all four live models directly on the page."
 meta: "v1 · 2026"
+featuredPin: 1
 translation: xumesh-fa
 image: "/assets/img/blog/xumesh/cover.jpg"
 ---

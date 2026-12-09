@@ -4,6 +4,8 @@ date: 2026-12-06
 tags: [rendering, shaders, impostors, webgl, graphics, technical-artist]
 description: "Freeing octahedral tree impostors from horizontal trapezoid bands into 3 to 6 triangle ear-triangulated hulls cuts 32% to 42% more empty sky and removes the overhead conifer crossover."
 meta: "WebGL2 · 2026"
+featuredPin: 2
+repoUrl: "https://github.com/omid3098/tangram-impostors"
 translation: "tangram-impostors-v3-fa"
 image: "/assets/img/blog/tangram-impostors-v3/cover.jpg"
 ---

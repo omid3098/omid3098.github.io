@@ -26,6 +26,16 @@ const mainTiles: Tile[] = [
     caption: 'Turn one photo into a clean, ready-to-use 3D model. Hover or drag any of the four live models directly on the page.',
   },
   {
+    slug: 'tangram-impostors-v3',
+    image: '/assets/img/blog/tangram-impostors-v3/cover.jpg',
+    caption: 'Adaptive 3 to 6 triangle free-vertex cutouts for octahedral tree impostors in WebGL2.',
+  },
+  {
+    slug: 'tehran-clouds',
+    image: '/assets/img/blog/tehran-clouds/sky-0330.jpg',
+    caption: 'Ray-marched volumetric cloud simulation rebuilt from a real Tehran sky time-lapse with an AI agent.',
+  },
+  {
     slug: 'glass-shaders',
     video: '/assets/video/showreel/glass-shaders.mp4',
     poster: '/assets/img/showreel/glass-shaders.jpg',
@@ -35,7 +45,7 @@ const mainTiles: Tile[] = [
     slug: 'open-flowmap',
     video: '/assets/video/showreel/open-flowmap.mp4',
     poster: '/assets/img/showreel/open-flowmap.jpg',
-    caption: 'A GPU flowmap painter for Unity, for painting how water and other surfaces flow.',
+    caption: 'A CPU Navier-Stokes fluid simulation and flowmap generator for Unity.',
   },
   {
     slug: 'shadergraph-baker',
@@ -110,7 +120,7 @@ async function buildTiles(tiles: Tile[], imageWidth: number) {
       if (!post || post.data.draft) return null;
       title = post.data.title;
       year = String(post.data.date.getFullYear());
-      href = `/writing/${post.id}`;
+      href = `/writing/${post.id}/`;
     }
     const width = tile.hero ? 1400 : imageWidth;
     return {
@@ -131,8 +141,9 @@ const earlier = await buildTiles(earlierTiles, 600);
 
 <Base
   title="Showreel"
-  description="Real-time rendering, shaders, tools and games by Omid Saadat, with a link to the write-up behind each piece."
+  description="Real-time 3D rendering, WebGL2 demos, Unity shaders, pipeline tools, and games built by Omid Saadat, each linked to its technical write-up."
   activePage="showreel"
+  pageKind="showreel"
 >
   <div class="showreel">
     <div class="page-header">

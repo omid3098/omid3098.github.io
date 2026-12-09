@@ -57,7 +57,7 @@ body {
   font-family: var(--sans);
   background: var(--bg);
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
   display: flex;
   min-height: 100vh;
@@ -925,6 +925,37 @@ body {
   border-radius: 4px;
 }
 
+/* ===== POST AUTHOR COLOPHON ===== */
+.post-author {
+  max-width: 680px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.post-author p {
+  margin: 0;
+}
+
+.post-author a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rtl .post-author {
+  font-family: var(--farsi);
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.product .post-author {
+  margin-top: 64px;
+}
+
 /* ===== YEAR GROUP (writing page) ===== */
 .year-group {
   margin-bottom: 2.5rem;
@@ -1746,6 +1777,8 @@ body.xu-orbiting * {
   .about-layout { flex-direction: column; gap: 2rem; }
   .about-photo { width: 120px; height: 120px; }
   .post-date { margin-left: 1rem; }
+  .post-author { margin-top: 32px; padding-top: 20px; }
+  .product .post-author { margin-top: 48px; }
   .showreel-grid { grid-template-columns: 1fr; }
   .showreel-earlier-grid { grid-template-columns: repeat(2, 1fr); }
   .showreel-tile.hero .showreel-title { font-size: 1.15rem; }

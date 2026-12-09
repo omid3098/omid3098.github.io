@@ -3,6 +3,7 @@ title: Design and Bake textures in Unity - The ShaderGraph Baker
 date: 2022-07-05
 tags: [tool, unity3d, project, programming, technical-artist, github, shadergraph, shader, shadergraph-baker, procedural, texture, bake, baking]
 description: "Design procedural shaders in Unity ShaderGraph and bake them into textures."
+repoUrl: "https://github.com/omid3098/ShaderGraphBaker"
 image: "/assets/img/blog/shadergraph-baker/header.png"
 ---
 ![Header](/assets/img/blog/shadergraph-baker/header.png)

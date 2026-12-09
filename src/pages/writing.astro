@@ -3,9 +3,16 @@ import Base from '../layouts/Base.astro';
 import { getSortedPosts } from '../lib/posts';
 
 const optimizedItems = await getSortedPosts();
+const getSlug = (item: { slug?: string; href: string }) =>
+  item.slug ?? item.href.replace(/\/+$/, '').split('/').pop();
 ---
 
-<Base title="Writing" description="Ideas, guides, and project write-ups." activePage="writing">
+<Base
+  title="Writing"
+  description="Technical write-ups, real-time 3D rendering notes, shader tools, and AI workflow experiments by Omid Saadat."
+  activePage="writing"
+  pageKind="writing"
+>
   <div class="page-header">
     <h1 class="page-title">Writing</h1>
     <p class="page-description">Ideas, guides, and project write-ups.</p>
@@ -17,7 +24,7 @@ const optimizedItems = await getSortedPosts();
         {item.image && <div class="item-bg" {...(i === 0 ? { style: `background-image: url('${item.image}');` } : { 'data-bg': item.image })}></div>}
         <div class="item-left">
           <span class="item-tag">{item.tag}</span>
-          <span class="item-title" transition:name={`title-${item.href.split('/').pop()}`}>{item.title}</span>
+          <span class="item-title" transition:name={`title-${getSlug(item)}`}>{item.title}</span>
         </div>
         <div class="item-meta">{item.meta}</div>
         {i === 0 && item.description && <div class="featured-desc">{item.description}</div>}

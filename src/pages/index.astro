@@ -8,9 +8,12 @@ const GITHUB_USER = 'omid3098';
 // Curated narratives for known repos — the "story" behind each project.
 // When GitHub shows activity on one of these, we surface the story, not the commit.
 const repoNarratives: Record<string, string> = {
-  'OpenShaderGraph': 'Working on <strong>OpenShaderGraph</strong> — a shader language that doesn\'t care which engine you\'re using.',
-  'open-flowmap': 'Refining <strong>Open Flowmap</strong> — a GPU-based flowmap painter for Unity. <span class="stars">118 ★</span>',
-  'GlassShader': 'Maintaining <strong>Glass Shader</strong> — a realistic glass material I made because Unity\'s default looked terrible. <span class="stars">270 ★</span>',
+  'tangram-impostors': 'Building <strong>Tangram Impostors</strong> — adaptive 3 to 6 triangle octahedral tree impostor cutouts in WebGL2.',
+  'openshadergraph': 'Working on <strong>OpenShaderGraph</strong> — a shader language that doesn\'t care which engine you\'re using.',
+  'openflowmap': 'Refining <strong>Open Flowmap</strong> — a CPU Navier-Stokes fluid simulation and flowmap generator for Unity.',
+  'unity-urp-glassshader': 'Maintaining <strong>Glass Shader</strong> — realistic glass shaders for Unity URP, made because Unity\'s default looked terrible.',
+  'shadergraphbaker': 'Maintaining <strong>ShaderGraph Baker</strong> — design procedural materials in Unity ShaderGraph and bake them into textures.',
+  'dio-file-manager': 'Building <strong>Dio File Manager</strong> — a fast, lightweight native file manager for Windows written in C.',
   'quran_reader': 'Building <strong>QuranReader</strong> — a personal tool for studying the Quran.',
   'conduit_expose': 'Improving <strong>Conduit Expose</strong> — making local dev servers reachable from anywhere.',
   'conduit_monitor': 'Working on <strong>Conduit Monitor</strong> — a lightweight uptime checker for my own services.',
@@ -23,21 +26,25 @@ const ignoredRepos = new Set([
   'omid-saadat-new',
 ]);
 
-// Full repo path to narrative mapping for known repos — keyed as "owner/repo"
+// Full repo path to narrative mapping for known repos — keyed as lowercase "owner/repo"
 const knownRepos: Record<string, string> = {
-  'omid3098/OpenShaderGraph': repoNarratives['OpenShaderGraph'],
-  'omid3098/open-flowmap': repoNarratives['open-flowmap'],
-  'omid3098/GlassShader': repoNarratives['GlassShader'],
+  'omid3098/tangram-impostors': repoNarratives['tangram-impostors'],
+  'omid3098/openshadergraph': repoNarratives['openshadergraph'],
+  'omid3098/openflowmap': repoNarratives['openflowmap'],
+  'omid3098/unity-urp-glassshader': repoNarratives['unity-urp-glassshader'],
+  'omid3098/shadergraphbaker': repoNarratives['shadergraphbaker'],
+  'omid3098/dio-file-manager': repoNarratives['dio-file-manager'],
   'omid3098/quran_reader': repoNarratives['quran_reader'],
   'omid3098/conduit_expose': repoNarratives['conduit_expose'],
   'omid3098/conduit_monitor': repoNarratives['conduit_monitor'],
 };
 
 const fallbackActivities = [
-  { text: knownRepos['omid3098/OpenShaderGraph'], url: 'https://github.com/omid3098/OpenShaderGraph', date: '' },
-  { text: knownRepos['omid3098/open-flowmap'], url: 'https://github.com/omid3098/open-flowmap', date: '' },
-  { text: knownRepos['omid3098/GlassShader'], url: 'https://github.com/omid3098/GlassShader', date: '' },
-  { text: knownRepos['omid3098/quran_reader'], url: 'https://github.com/omid3098/quran_reader', date: '' },
+  { text: knownRepos['omid3098/tangram-impostors'], url: 'https://github.com/omid3098/tangram-impostors', date: '' },
+  { text: knownRepos['omid3098/openshadergraph'], url: 'https://github.com/omid3098/openshadergraph', date: '' },
+  { text: knownRepos['omid3098/openflowmap'], url: 'https://github.com/omid3098/OpenFlowMap', date: '' },
+  { text: knownRepos['omid3098/unity-urp-glassshader'], url: 'https://github.com/omid3098/Unity-URP-GlassShader', date: '' },
+  { text: knownRepos['omid3098/shadergraphbaker'], url: 'https://github.com/omid3098/ShaderGraphBaker', date: '' },
 ];
 
 let activities = fallbackActivities;
@@ -96,14 +103,15 @@ try {
 
     // 1. Curated own repos (narratives)
     for (const { fullName, date } of ownRepos) {
-      if (knownRepos[fullName]) {
-        narratives.push({ text: knownRepos[fullName], url: `https://github.com/${fullName}`, date: fmtDate(date) });
+      const narrative = knownRepos[fullName.toLowerCase()];
+      if (narrative) {
+        narratives.push({ text: narrative, url: `https://github.com/${fullName}`, date: fmtDate(date) });
       }
     }
 
     // 2. Other own repos — "Spending some time on"
     for (const { fullName, date } of ownRepos) {
-      if (knownRepos[fullName]) continue;
+      if (knownRepos[fullName.toLowerCase()]) continue;
       const repo = fullName.split('/')[1];
       const name = repo.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
       narratives.push({ text: `Spending some time on <strong>${name}</strong>.`, url: `https://github.com/${fullName}`, date: fmtDate(date) });
@@ -146,18 +154,26 @@ try {
 const optimizedItems = await getSortedPosts();
 const featured = optimizedItems[0];
 const rest = optimizedItems.slice(1);
+const getSlug = (item: { slug?: string; href: string }) =>
+  item.slug ?? item.href.replace(/\/+$/, '').split('/').pop();
 ---
 
-<Base>
-  <h1 class="sr-only">Omid Saadat, Creative Technologist</h1>
+<Base
+  title="Omid Saadat — Technical Artist, 3D & AI Pipelines (Düsseldorf)"
+  rawTitle={true}
+  pageKind="home"
+  description="Omid Saadat is a Düsseldorf-based Creative Technologist and technical artist building real-time 3D tools, shaders, DCC pipelines, and verifiable AI systems."
+>
+  <h1 class="sr-only">Omid Saadat — Technical Artist, 3D &amp; AI Pipelines in Düsseldorf</h1>
   <div class="greeting fade-in">
     <p>
       If something feels too complicated, I'll <em>probably do something about it.</em>
-      In games, that meant building tools so artists could focus on art instead of
-      debugging broken assets. Lately it means AI systems: a production pipeline that runs a
-      small business unattended, a gateway that gives every tool I use the same memory, a
-      voice assistant that works in a language most models handle badly.
-      The context changes, the instinct doesn't.
+      Over 19 years across 3D art, programming, shaders, and technical art, now in
+      Düsseldorf, that mostly meant building real-time 3D tools and pipelines so artists
+      could focus on art instead of debugging broken assets. Lately the same instinct
+      goes into verifiable AI systems: a production pipeline that runs a small business
+      unattended, a shared-memory gateway for my tools, and a voice assistant for a
+      language most models handle badly. The context changes, the instinct doesn't.
     </p>
   </div>
 
@@ -185,7 +201,7 @@ const rest = optimizedItems.slice(1);
           {featured.image && <div class="item-bg" style={`background-image: url('${featured.image}');`}></div>}
           <div class="item-left">
             <span class="item-tag">{featured.tag}</span>
-            <span class="item-title" transition:name={`title-${featured.href.split('/').pop()}`}>{featured.title}</span>
+            <span class="item-title" transition:name={`title-${getSlug(featured)}`}>{featured.title}</span>
           </div>
           <div class="item-meta">{featured.meta}</div>
           {featured.description && <div class="featured-desc">{featured.description}</div>}
@@ -197,12 +213,12 @@ const rest = optimizedItems.slice(1);
           {item.image && <div class="item-bg" data-bg={item.image}></div>}
           <div class="item-left">
             <span class="item-tag">{item.tag}</span>
-            <span class="item-title" transition:name={`title-${item.href.split('/').pop()}`}>{item.title}</span>
+            <span class="item-title" transition:name={`title-${getSlug(item)}`}>{item.title}</span>
           </div>
           <div class="item-meta">{item.meta}</div>
         </a>
       ))}
     </div>
-    <a href="/writing" class="see-more">See all work & writing <span class="arrow">&rarr;</span></a>
+    <a href="/writing/" class="see-more">See all work &amp; writing <span class="arrow">&rarr;</span></a>
   </section>
 </Base>

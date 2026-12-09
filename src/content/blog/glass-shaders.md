@@ -4,7 +4,8 @@ date: 2023-05-07
 tags: [shader, unity3d, project, technical-artist, github, shadergraph, glass, glass-shader, glass-shaders]
 description: "Unity's default glass materials looked terrible. I made two versions — a lightweight one for mobile and a complex one with refraction."
 order: 6
-meta: "270 ★ · 2022"
+repoUrl: "https://github.com/omid3098/Unity-URP-GlassShader"
+meta: "Open source · 2023"
 image: "/assets/img/blog/glass-shaders/glass-shaders-banner.png"
 ---
 

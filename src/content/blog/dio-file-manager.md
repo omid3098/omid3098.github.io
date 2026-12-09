@@ -3,6 +3,7 @@ title: Dio File Manager
 date: 2026-11-16
 tags: [tool, project, windows, c, github, file manager, gnome, cui]
 description: "A fast, light and smooth file manager for Windows, written in C. One file under 800 KB."
+repoUrl: "https://github.com/omid3098/dio-file-manager"
 meta: "Open source · 2026"
 image: "/assets/img/blog/dio-file-manager/grid-dark.png"
 hero:

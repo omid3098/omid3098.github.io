@@ -5,6 +5,7 @@ interface Props {
   frontmatter: {
     title: string;
     date: Date;
+    updatedDate?: Date;
     description?: string;
     image?: string;
     tags?: string[];
@@ -13,6 +14,8 @@ interface Props {
     mermaid?: boolean;
     translation?: string;
     unlisted?: boolean;
+    noindex?: boolean;
+    repoUrl?: string;
     hero?: {
       tagline: string;
       sub?: string;
@@ -21,15 +24,21 @@ interface Props {
       filmPoster?: string;
       filmAlt?: string;
       prompt?: string;
+      note?: string;
+      download?: string;
+      steps?: { title: string; text: string }[];
       links?: { label: string; href: string; primary?: boolean }[];
     };
   };
   slug?: string;
+  translationUrl?: string;
+  translationLang?: 'en' | 'fa';
 }
 
-const { frontmatter, slug } = Astro.props;
+const { frontmatter, slug, translationUrl, translationLang } = Astro.props;
 const lang = frontmatter.lang || 'en';
 const dir = frontmatter.dir || 'ltr';
+const showColophon = !frontmatter.unlisted && !frontmatter.noindex;
 const dateStr = frontmatter.date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -37,7 +46,24 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
 });
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description} image={frontmatter.image} publishedDate={frontmatter.date} tags={frontmatter.tags} lang={lang} dir={dir} activePage="writing" type="article" unlisted={frontmatter.unlisted}>
+<Base
+  title={frontmatter.title}
+  description={frontmatter.description}
+  image={frontmatter.image}
+  publishedDate={frontmatter.date}
+  updatedDate={frontmatter.updatedDate}
+  tags={frontmatter.tags}
+  lang={lang}
+  dir={dir}
+  activePage="writing"
+  type="article"
+  pageKind="article"
+  unlisted={frontmatter.unlisted}
+  noindex={frontmatter.noindex}
+  translationUrl={translationUrl}
+  translationLang={translationLang}
+  repoUrl={frontmatter.repoUrl}
+>
   <article class={[dir === 'rtl' ? 'rtl' : '', frontmatter.hero ? 'product' : ''].join(' ').trim() || undefined}>
     {frontmatter.hero ? (
     <header class="product-hero fade-in">
@@ -83,7 +109,7 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
             ? <a class="lang-switch" href={`/writing/${frontmatter.translation}/`} hreflang="en" lang="en" dir="ltr">English</a>
             : <a class="lang-switch" href={`/writing/${frontmatter.translation}/`} hreflang="fa" lang="fa" dir="rtl">فارسی</a>
         )}
-        <time>{dateStr}</time>
+        <time datetime={frontmatter.date.toISOString()}>{dateStr}</time>
         {frontmatter.tags && frontmatter.tags.length > 0 && (
           <span class="post-tags">
             {frontmatter.tags.slice(0, 4).map(tag => (
@@ -130,7 +156,7 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
               <span>Download the app</span>
             </a>
-            {frontmatter.hero.steps.length > 0 && (
+            {frontmatter.hero.steps && frontmatter.hero.steps.length > 0 && (
             <ol class="product-steps">
               {frontmatter.hero.steps.map(step => <li><b>{step.title}</b><span>{step.text}</span></li>)}
             </ol>
@@ -140,6 +166,19 @@ const dateStr = frontmatter.date.toLocaleDateString('en-US', {
         )}
       </div>
     </section>
+    )}
+    {showColophon && (
+      <aside class="post-author" aria-label={lang === 'fa' ? 'دربارهٔ نویسنده' : 'About the author'}>
+        {lang === 'fa' ? (
+          <p>
+            نوشتهٔ امید سعادت، تکنیکال آرتیست و سازندهٔ ابزار در دوسلدورف که روی گرافیک سه‌بعدی ریل‌تایم، شیدرها و پایپلاین‌های قابل‌سنجش هوش مصنوعی کار می‌کنه. بقیهٔ پروژه‌ها رو می‌تونین توی <a href="/showreel/">شوریل</a> ببینین یا از صفحهٔ <a href="/about/">دربارهٔ من</a> راه‌های تماس رو پیدا کنین.
+          </p>
+        ) : (
+          <p>
+            Written by Omid Saadat, a Creative Technologist and technical artist in Düsseldorf working on real-time 3D, shaders, and verifiable AI workflows. You can see more builds on the <a href="/showreel/">showreel</a> or find contact details on the <a href="/about/">about page</a>.
+          </p>
+        )}
+      </aside>
     )}
   </article>
 

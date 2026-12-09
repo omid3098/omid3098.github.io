@@ -16,6 +16,7 @@ mermaid: true
 description: "Every engine has its own shader editor. None talk to each other. I got frustrated enough to start building a common language."
 order: 10
 wide: true
+repoUrl: "https://github.com/omid3098/openshadergraph"
 meta: "2025"
 image: "/assets/img/blog/openshadergraph/OSG_01.png"
 ---
