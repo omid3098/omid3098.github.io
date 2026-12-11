@@ -83,3 +83,5 @@ For me it made sense because it replaced Claude, YouTube Family and my old Googl
 I'll also keep an eye on my usage for a while. If that $100 monthly API credit can handle the bots I currently keep a Codex subscription for, I'll probably cancel Codex too.
 
 After one or two weeks of real use, I'll write about the model quality and usage limits.
+
+On December 11, 2026, I wrote about my first 16 days with the models in [Part 2](/writing/google-ai-ultra-models-review/).
