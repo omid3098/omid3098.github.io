@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Working memory comparison at 1280x720: Strata fixed 14.1 MiB vs Direct Warm 3.5 MiB vs Marching Cubes peak mesh 79 to 253 MiB">
+<style>
+  text { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+</style>
+<rect width="960" height="320" rx="14" fill="#18181b" stroke="#2e2e33" stroke-width="1"/>
+<text x="28" y="36" fill="#e4e4e7" font-size="18" font-weight="600">Working Memory Footprint at 1280×720 (MiB, lower is better)</text>
+<text x="28" y="57" fill="#999999" font-size="12.5">Per-pixel history buffers vs peak Marching Cubes triangle meshes (shared volume and 4³ brick grid excluded)</text>
+<circle cx="578" cy="31" r="5" fill="#3dd68c"/>
+<text x="589" y="35" fill="#d2d2d2" font-size="12.5" font-weight="500">Strata (16 B/px)</text>
+<circle cx="708" cy="31" r="5" fill="#6cb4ee"/>
+<text x="719" y="35" fill="#d2d2d2" font-size="12.5" font-weight="500">Direct Warm (4 B/px)</text>
+<circle cx="852" cy="31" r="5" fill="#ec6f82"/>
+<text x="863" y="35" fill="#d2d2d2" font-size="12.5" font-weight="500">MC mesh</text>
+<line x1="156" y1="74" x2="156" y2="282" stroke="#34343b" stroke-width="1"/>
+<text x="28" y="105" fill="#d2d2d2" font-size="13" font-weight="500">Human Foot CT</text>
+<text x="932" y="105" text-anchor="end" fill="#959595" font-size="11.5" class="mono">MC / Strata 18.0×</text>
+<rect x="156" y="84" width="35.5" height="9" rx="3" fill="#3dd68c" fill-opacity="0.9"/>
+<text x="199.5" y="92" fill="#d2d2d2" font-size="11" class="mono">14.1 MiB</text>
+<rect x="156" y="97" width="8.9" height="9" rx="3" fill="#6cb4ee" fill-opacity="0.9"/>
+<text x="172.9" y="105" fill="#d2d2d2" font-size="11" class="mono">3.5 MiB</text>
+<rect x="156" y="110" width="640.0" height="9" rx="3" fill="#ec6f82" fill-opacity="0.9"/>
+<text x="804.0" y="118" fill="#d2d2d2" font-size="11" class="mono">253.1 MiB</text>
+<text x="28" y="155" fill="#d2d2d2" font-size="13" font-weight="500">Aerospace Gyroid</text>
+<text x="932" y="155" text-anchor="end" fill="#959595" font-size="11.5" class="mono">MC / Strata 11.1×</text>
+<rect x="156" y="134" width="35.5" height="9" rx="3" fill="#3dd68c" fill-opacity="0.9"/>
+<text x="199.5" y="142" fill="#d2d2d2" font-size="11" class="mono">14.1 MiB</text>
+<rect x="156" y="147" width="8.9" height="9" rx="3" fill="#6cb4ee" fill-opacity="0.9"/>
+<text x="172.9" y="155" fill="#d2d2d2" font-size="11" class="mono">3.5 MiB</text>
+<rect x="156" y="160" width="395.5" height="9" rx="3" fill="#ec6f82" fill-opacity="0.9"/>
+<text x="559.5" y="168" fill="#d2d2d2" font-size="11" class="mono">156.4 MiB</text>
+<text x="28" y="205" fill="#d2d2d2" font-size="13" font-weight="500">Bonsai Tree CT</text>
+<text x="932" y="205" text-anchor="end" fill="#959595" font-size="11.5" class="mono">MC / Strata 10.6×</text>
+<rect x="156" y="184" width="35.5" height="9" rx="3" fill="#3dd68c" fill-opacity="0.9"/>
+<text x="199.5" y="192" fill="#d2d2d2" font-size="11" class="mono">14.1 MiB</text>
+<rect x="156" y="197" width="8.9" height="9" rx="3" fill="#6cb4ee" fill-opacity="0.9"/>
+<text x="172.9" y="205" fill="#d2d2d2" font-size="11" class="mono">3.5 MiB</text>
+<rect x="156" y="210" width="377.9" height="9" rx="3" fill="#ec6f82" fill-opacity="0.9"/>
+<text x="541.9" y="218" fill="#d2d2d2" font-size="11" class="mono">149.5 MiB</text>
+<text x="28" y="255" fill="#d2d2d2" font-size="13" font-weight="500">Engine Block CT</text>
+<text x="932" y="255" text-anchor="end" fill="#959595" font-size="11.5" class="mono">MC / Strata 5.6×</text>
+<rect x="156" y="234" width="35.5" height="9" rx="3" fill="#3dd68c" fill-opacity="0.9"/>
+<text x="199.5" y="242" fill="#d2d2d2" font-size="11" class="mono">14.1 MiB</text>
+<rect x="156" y="247" width="8.9" height="9" rx="3" fill="#6cb4ee" fill-opacity="0.9"/>
+<text x="172.9" y="255" fill="#d2d2d2" font-size="11" class="mono">3.5 MiB</text>
+<rect x="156" y="260" width="199.7" height="9" rx="3" fill="#ec6f82" fill-opacity="0.9"/>
+<text x="363.7" y="268" fill="#d2d2d2" font-size="11" class="mono">79.0 MiB</text>
+<text x="28" y="302" fill="#7c7c85" font-size="11">Strata stays fixed at 14.06 MiB regardless of surface complexity. Peak Marching Cubes meshes reach 5.53M triangles on Foot CT.</text>
+</svg>

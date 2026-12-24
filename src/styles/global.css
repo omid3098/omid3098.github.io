@@ -1550,6 +1550,85 @@ body.xu-orbiting * {
   background: var(--bg-sidebar);
 }
 
+/* ===== STRATA CASE STUDY STAGE & CHARTS ===== */
+.content:has(.strata-demo) {
+  max-width: 1040px;
+}
+
+.content:has(.strata-demo) .page-header {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.prose:has(.strata-demo) {
+  max-width: 900px;
+}
+
+.prose:has(.strata-demo) > :not(.strata-demo):not(.strata-wide):not(p:has(> .strata-wide)) {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.strata-demo {
+  width: min(900px, 100%);
+  margin: 0 auto 28px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.prose .strata-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: 0;
+  background: #0b0e14;
+}
+
+.strata-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.prose .strata-demo-bar a.strata-demo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #0f1a24;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.2s ease;
+}
+
+.prose .strata-demo-bar a.strata-demo-cta:hover {
+  filter: brightness(1.08);
+}
+
+.prose img.strata-wide {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
 /* ===== PRODUCT PAGE (a project post that opens like the project's home page) ===== */
 .content:has(.product) { max-width: 1180px; }
 .product { padding-bottom: 64px; }
